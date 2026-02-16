@@ -1,0 +1,202 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+---
+
+<ComponentLayout title="Feature Grids" description="Icon grids, feature cards, and benefit lists for showcasing product features.">
+
+  <Demo title="Icon Feature Grid" code={`<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+  <div class="text-center">
+    <div class="w-12 h-12 mx-auto rounded-lg bg-primary-100 flex items-center justify-center">
+      <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+    </div>
+    <h3 class="mt-4 font-semibold text-neutral-900">Lightning Fast</h3>
+    <p class="mt-2 text-sm text-neutral-600">Built on Astro for near-instant page loads with zero JavaScript by default.</p>
+  </div>
+  <div class="text-center">
+    <div class="w-12 h-12 mx-auto rounded-lg bg-green-100 flex items-center justify-center">
+      <svg class="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+    </div>
+    <h3 class="mt-4 font-semibold text-neutral-900">Secure</h3>
+    <p class="mt-2 text-sm text-neutral-600">No client-side vulnerabilities. Static-first architecture keeps you safe.</p>
+  </div>
+  <div class="text-center">
+    <div class="w-12 h-12 mx-auto rounded-lg bg-purple-100 flex items-center justify-center">
+      <svg class="w-6 h-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" /></svg>
+    </div>
+    <h3 class="mt-4 font-semibold text-neutral-900">Component Islands</h3>
+    <p class="mt-2 text-sm text-neutral-600">Interactive components hydrate independently for optimal performance.</p>
+  </div>
+</div>`}>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="w-12 h-12 mx-auto rounded-lg bg-primary-100 flex items-center justify-center">
+          <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+        </div>
+        <h3 class="mt-4 font-semibold text-neutral-900">Lightning Fast</h3>
+        <p class="mt-2 text-sm text-neutral-600">Built on Astro for near-instant page loads with zero JavaScript by default.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-12 h-12 mx-auto rounded-lg bg-green-100 flex items-center justify-center">
+          <svg class="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+        </div>
+        <h3 class="mt-4 font-semibold text-neutral-900">Secure</h3>
+        <p class="mt-2 text-sm text-neutral-600">No client-side vulnerabilities. Static-first architecture keeps you safe.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-12 h-12 mx-auto rounded-lg bg-purple-100 flex items-center justify-center">
+          <svg class="w-6 h-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" /></svg>
+        </div>
+        <h3 class="mt-4 font-semibold text-neutral-900">Component Islands</h3>
+        <p class="mt-2 text-sm text-neutral-600">Interactive components hydrate independently for optimal performance.</p>
+      </div>
+    </div>
+  </Demo>
+
+  <Demo title="Feature Cards with Border" code={`<div class="grid sm:grid-cols-2 gap-6">
+  <div class="rounded-xl border border-neutral-200 bg-white p-6">
+    <div class="w-10 h-10 rounded-lg bg-primary-100 flex items-center justify-center">
+      <svg class="w-5 h-5 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+    </div>
+    <h3 class="mt-4 font-semibold text-neutral-900">Cloud Hosting</h3>
+    <p class="mt-2 text-sm text-neutral-600">Deploy to Cloudflare Pages with automatic SSL, global CDN, and unlimited bandwidth.</p>
+    <a href="#" class="mt-3 inline-flex text-sm font-medium text-primary-600 hover:text-primary-700">Learn more &rarr;</a>
+  </div>
+  <div class="rounded-xl border border-neutral-200 bg-white p-6">
+    <div class="w-10 h-10 rounded-lg bg-yellow-100 flex items-center justify-center">
+      <svg class="w-5 h-5 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>
+    </div>
+    <h3 class="mt-4 font-semibold text-neutral-900">Edge Database</h3>
+    <p class="mt-2 text-sm text-neutral-600">Cloudflare D1 SQLite databases replicated globally for low-latency reads.</p>
+    <a href="#" class="mt-3 inline-flex text-sm font-medium text-primary-600 hover:text-primary-700">Learn more &rarr;</a>
+  </div>
+</div>`}>
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="rounded-xl border border-neutral-200 bg-white p-6">
+        <div class="w-10 h-10 rounded-lg bg-primary-100 flex items-center justify-center">
+          <svg class="w-5 h-5 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+        </div>
+        <h3 class="mt-4 font-semibold text-neutral-900">Cloud Hosting</h3>
+        <p class="mt-2 text-sm text-neutral-600">Deploy to Cloudflare Pages with automatic SSL, global CDN, and unlimited bandwidth.</p>
+        <a href="#" class="mt-3 inline-flex text-sm font-medium text-primary-600 hover:text-primary-700">Learn more &rarr;</a>
+      </div>
+      <div class="rounded-xl border border-neutral-200 bg-white p-6">
+        <div class="w-10 h-10 rounded-lg bg-yellow-100 flex items-center justify-center">
+          <svg class="w-5 h-5 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>
+        </div>
+        <h3 class="mt-4 font-semibold text-neutral-900">Edge Database</h3>
+        <p class="mt-2 text-sm text-neutral-600">Cloudflare D1 SQLite databases replicated globally for low-latency reads.</p>
+        <a href="#" class="mt-3 inline-flex text-sm font-medium text-primary-600 hover:text-primary-700">Learn more &rarr;</a>
+      </div>
+    </div>
+  </Demo>
+
+  <Demo title="Benefit List" code={`<div class="max-w-lg space-y-4">
+  <div class="flex gap-4">
+    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center shrink-0 mt-0.5">
+      <svg class="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+    </div>
+    <div>
+      <h4 class="font-medium text-neutral-900">No Build Step Required</h4>
+      <p class="mt-1 text-sm text-neutral-600">Start coding immediately. Astro handles the build process automatically.</p>
+    </div>
+  </div>
+  <div class="flex gap-4">
+    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center shrink-0 mt-0.5">
+      <svg class="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+    </div>
+    <div>
+      <h4 class="font-medium text-neutral-900">SEO Optimized</h4>
+      <p class="mt-1 text-sm text-neutral-600">Static HTML output means perfect Lighthouse scores out of the box.</p>
+    </div>
+  </div>
+  <div class="flex gap-4">
+    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center shrink-0 mt-0.5">
+      <svg class="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+    </div>
+    <div>
+      <h4 class="font-medium text-neutral-900">Framework Agnostic</h4>
+      <p class="mt-1 text-sm text-neutral-600">Use React, Vue, Svelte, or plain HTML. Mix and match as needed.</p>
+    </div>
+  </div>
+</div>`}>
+    <div class="max-w-lg space-y-4">
+      <div class="flex gap-4">
+        <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        </div>
+        <div>
+          <h4 class="font-medium text-neutral-900">No Build Step Required</h4>
+          <p class="mt-1 text-sm text-neutral-600">Start coding immediately. Astro handles the build process automatically.</p>
+        </div>
+      </div>
+      <div class="flex gap-4">
+        <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        </div>
+        <div>
+          <h4 class="font-medium text-neutral-900">SEO Optimized</h4>
+          <p class="mt-1 text-sm text-neutral-600">Static HTML output means perfect Lighthouse scores out of the box.</p>
+        </div>
+      </div>
+      <div class="flex gap-4">
+        <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        </div>
+        <div>
+          <h4 class="font-medium text-neutral-900">Framework Agnostic</h4>
+          <p class="mt-1 text-sm text-neutral-600">Use React, Vue, Svelte, or plain HTML. Mix and match as needed.</p>
+        </div>
+      </div>
+    </div>
+  </Demo>
+
+  <Demo title="Numbered Steps" code={`<div class="max-w-lg space-y-6">
+  <div class="flex gap-4">
+    <div class="w-8 h-8 rounded-full bg-primary-600 text-white text-sm font-bold flex items-center justify-center shrink-0">1</div>
+    <div>
+      <h4 class="font-medium text-neutral-900">Create Your Account</h4>
+      <p class="mt-1 text-sm text-neutral-600">Sign up in 30 seconds with just your email address.</p>
+    </div>
+  </div>
+  <div class="flex gap-4">
+    <div class="w-8 h-8 rounded-full bg-primary-600 text-white text-sm font-bold flex items-center justify-center shrink-0">2</div>
+    <div>
+      <h4 class="font-medium text-neutral-900">Choose a Template</h4>
+      <p class="mt-1 text-sm text-neutral-600">Pick from our library of professionally designed templates.</p>
+    </div>
+  </div>
+  <div class="flex gap-4">
+    <div class="w-8 h-8 rounded-full bg-primary-600 text-white text-sm font-bold flex items-center justify-center shrink-0">3</div>
+    <div>
+      <h4 class="font-medium text-neutral-900">Go Live</h4>
+      <p class="mt-1 text-sm text-neutral-600">Deploy with one click to Cloudflare's global network.</p>
+    </div>
+  </div>
+</div>`}>
+    <div class="max-w-lg space-y-6">
+      <div class="flex gap-4">
+        <div class="w-8 h-8 rounded-full bg-primary-600 text-white text-sm font-bold flex items-center justify-center shrink-0">1</div>
+        <div>
+          <h4 class="font-medium text-neutral-900">Create Your Account</h4>
+          <p class="mt-1 text-sm text-neutral-600">Sign up in 30 seconds with just your email address.</p>
+        </div>
+      </div>
+      <div class="flex gap-4">
+        <div class="w-8 h-8 rounded-full bg-primary-600 text-white text-sm font-bold flex items-center justify-center shrink-0">2</div>
+        <div>
+          <h4 class="font-medium text-neutral-900">Choose a Template</h4>
+          <p class="mt-1 text-sm text-neutral-600">Pick from our library of professionally designed templates.</p>
+        </div>
+      </div>
+      <div class="flex gap-4">
+        <div class="w-8 h-8 rounded-full bg-primary-600 text-white text-sm font-bold flex items-center justify-center shrink-0">3</div>
+        <div>
+          <h4 class="font-medium text-neutral-900">Go Live</h4>
+          <p class="mt-1 text-sm text-neutral-600">Deploy with one click to Cloudflare's global network.</p>
+        </div>
+      </div>
+    </div>
+  </Demo>
+
+</ComponentLayout>

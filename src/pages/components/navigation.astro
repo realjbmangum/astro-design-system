@@ -1,0 +1,132 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+---
+
+<ComponentLayout title="Navigation" description="Navbars, breadcrumbs, pagination, and tab navigation patterns.">
+
+  <Demo title="Simple Navbar" code={`<nav class="flex items-center justify-between px-6 py-4 border-b border-neutral-200">
+  <a href="#" class="text-lg font-bold text-neutral-900">Brand</a>
+  <div class="flex items-center gap-6">
+    <a href="#" class="text-sm text-neutral-600 hover:text-neutral-900">Features</a>
+    <a href="#" class="text-sm text-neutral-600 hover:text-neutral-900">Pricing</a>
+    <a href="#" class="text-sm text-neutral-600 hover:text-neutral-900">About</a>
+    <a href="#" class="px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-700 transition-colors">
+      Sign Up
+    </a>
+  </div>
+</nav>`}>
+    <nav class="flex items-center justify-between px-6 py-4 border-b border-neutral-200 rounded-lg">
+      <a href="#" class="text-lg font-bold text-neutral-900">Brand</a>
+      <div class="flex items-center gap-6">
+        <a href="#" class="text-sm text-neutral-600 hover:text-neutral-900">Features</a>
+        <a href="#" class="text-sm text-neutral-600 hover:text-neutral-900">Pricing</a>
+        <a href="#" class="text-sm text-neutral-600 hover:text-neutral-900">About</a>
+        <a href="#" class="px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-700 transition-colors">Sign Up</a>
+      </div>
+    </nav>
+  </Demo>
+
+  <Demo title="Navbar with Logo + Centered Links" code={`<nav class="flex items-center justify-between px-6 py-4 border-b border-neutral-200">
+  <a href="#" class="flex items-center gap-2">
+    <div class="w-8 h-8 rounded-lg bg-primary-600"></div>
+    <span class="font-bold text-neutral-900">AppName</span>
+  </a>
+  <div class="hidden md:flex items-center gap-1">
+    <a href="#" class="px-3 py-1.5 text-sm font-medium text-primary-700 bg-primary-50 rounded-md">Dashboard</a>
+    <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 rounded-md">Projects</a>
+    <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 rounded-md">Settings</a>
+  </div>
+  <div class="flex items-center gap-3">
+    <button class="p-2 text-neutral-600 hover:bg-neutral-100 rounded-lg">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+    </button>
+    <div class="w-8 h-8 rounded-full bg-primary-200"></div>
+  </div>
+</nav>`}>
+    <nav class="flex items-center justify-between px-6 py-4 border-b border-neutral-200 rounded-lg">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-primary-600"></div>
+        <span class="font-bold text-neutral-900">AppName</span>
+      </a>
+      <div class="hidden md:flex items-center gap-1">
+        <a href="#" class="px-3 py-1.5 text-sm font-medium text-primary-700 bg-primary-50 rounded-md">Dashboard</a>
+        <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 rounded-md">Projects</a>
+        <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 rounded-md">Settings</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button class="p-2 text-neutral-600 hover:bg-neutral-100 rounded-lg">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+        </button>
+        <div class="w-8 h-8 rounded-full bg-primary-200"></div>
+      </div>
+    </nav>
+  </Demo>
+
+  <Demo title="Breadcrumbs" code={`<nav class="flex items-center gap-1 text-sm">
+  <a href="#" class="text-neutral-500 hover:text-neutral-700">Home</a>
+  <svg class="w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+  <a href="#" class="text-neutral-500 hover:text-neutral-700">Components</a>
+  <svg class="w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+  <span class="text-neutral-900 font-medium">Navigation</span>
+</nav>`}>
+    <nav class="flex items-center gap-1 text-sm">
+      <a href="#" class="text-neutral-500 hover:text-neutral-700">Home</a>
+      <svg class="w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      <a href="#" class="text-neutral-500 hover:text-neutral-700">Components</a>
+      <svg class="w-4 h-4 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      <span class="text-neutral-900 font-medium">Navigation</span>
+    </nav>
+  </Demo>
+
+  <Demo title="Pagination" code={`<nav class="flex items-center gap-1">
+  <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 rounded-md hover:bg-neutral-100">Previous</a>
+  <a href="#" class="px-3 py-1.5 text-sm font-medium text-white bg-primary-600 rounded-md">1</a>
+  <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 rounded-md hover:bg-neutral-100">2</a>
+  <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 rounded-md hover:bg-neutral-100">3</a>
+  <span class="px-2 text-neutral-400">...</span>
+  <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 rounded-md hover:bg-neutral-100">12</a>
+  <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 rounded-md hover:bg-neutral-100">Next</a>
+</nav>`}>
+    <nav class="flex items-center gap-1">
+      <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 rounded-md hover:bg-neutral-100">Previous</a>
+      <a href="#" class="px-3 py-1.5 text-sm font-medium text-white bg-primary-600 rounded-md">1</a>
+      <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 rounded-md hover:bg-neutral-100">2</a>
+      <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 rounded-md hover:bg-neutral-100">3</a>
+      <span class="px-2 text-neutral-400">...</span>
+      <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 rounded-md hover:bg-neutral-100">12</a>
+      <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 rounded-md hover:bg-neutral-100">Next</a>
+    </nav>
+  </Demo>
+
+  <Demo title="Tabs" code={`<div class="border-b border-neutral-200">
+  <nav class="flex gap-0 -mb-px">
+    <a href="#" class="px-4 py-2.5 text-sm font-medium text-primary-600 border-b-2 border-primary-600">General</a>
+    <a href="#" class="px-4 py-2.5 text-sm text-neutral-500 hover:text-neutral-700 border-b-2 border-transparent hover:border-neutral-300">Security</a>
+    <a href="#" class="px-4 py-2.5 text-sm text-neutral-500 hover:text-neutral-700 border-b-2 border-transparent hover:border-neutral-300">Billing</a>
+    <a href="#" class="px-4 py-2.5 text-sm text-neutral-500 hover:text-neutral-700 border-b-2 border-transparent hover:border-neutral-300">Notifications</a>
+  </nav>
+</div>`}>
+    <div class="border-b border-neutral-200">
+      <nav class="flex gap-0 -mb-px">
+        <a href="#" class="px-4 py-2.5 text-sm font-medium text-primary-600 border-b-2 border-primary-600">General</a>
+        <a href="#" class="px-4 py-2.5 text-sm text-neutral-500 hover:text-neutral-700 border-b-2 border-transparent hover:border-neutral-300">Security</a>
+        <a href="#" class="px-4 py-2.5 text-sm text-neutral-500 hover:text-neutral-700 border-b-2 border-transparent hover:border-neutral-300">Billing</a>
+        <a href="#" class="px-4 py-2.5 text-sm text-neutral-500 hover:text-neutral-700 border-b-2 border-transparent hover:border-neutral-300">Notifications</a>
+      </nav>
+    </div>
+  </Demo>
+
+  <Demo title="Pill Tabs" code={`<nav class="inline-flex gap-1 p-1 bg-neutral-100 rounded-lg">
+  <a href="#" class="px-3 py-1.5 text-sm font-medium text-neutral-900 bg-white rounded-md shadow-sm">All</a>
+  <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 hover:text-neutral-900 rounded-md">Active</a>
+  <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 hover:text-neutral-900 rounded-md">Archived</a>
+</nav>`}>
+    <nav class="inline-flex gap-1 p-1 bg-neutral-100 rounded-lg">
+      <a href="#" class="px-3 py-1.5 text-sm font-medium text-neutral-900 bg-white rounded-md shadow-sm">All</a>
+      <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 hover:text-neutral-900 rounded-md">Active</a>
+      <a href="#" class="px-3 py-1.5 text-sm text-neutral-600 hover:text-neutral-900 rounded-md">Archived</a>
+    </nav>
+  </Demo>
+
+</ComponentLayout>

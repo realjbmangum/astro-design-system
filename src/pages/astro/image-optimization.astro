@@ -1,0 +1,132 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+---
+
+<ComponentLayout title="Image Optimization" description="Automatic image resizing, format conversion, and lazy loading with Astro's built-in Image component.">
+
+  <Demo title="Basic Image Component" code={`---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero.jpg';
+---
+
+<!-- Astro processes this at build time:
+     - Converts to WebP/AVIF
+     - Generates width/height attributes
+     - Adds lazy loading -->
+<Image src={heroImage} alt="Hero banner" />`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Import <code>Image</code> from <code>astro:assets</code> and reference local images. Astro handles format conversion, dimension calculation, and lazy loading automatically.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Responsive Sizes" code={`---
+import { Image } from 'astro:assets';
+import productPhoto from '../assets/product.jpg';
+---
+
+<!-- Fixed width -->
+<Image src={productPhoto} alt="Product" width={400} />
+
+<!-- Responsive with widths -->
+<Image
+  src={productPhoto}
+  alt="Product"
+  widths={[320, 640, 1280]}
+  sizes="(max-width: 640px) 320px, (max-width: 1024px) 640px, 1280px"
+/>
+
+<!-- Quality control -->
+<Image src={productPhoto} alt="Product" quality={80} />`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Control output dimensions with <code>width</code>/<code>height</code>, or generate multiple sizes with <code>widths</code> + <code>sizes</code> for responsive images.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Remote Images" code={`---
+import { Image } from 'astro:assets';
+---
+
+<!-- Remote images need explicit dimensions -->
+<Image
+  src="https://example.com/photo.jpg"
+  alt="Remote photo"
+  width={800}
+  height={600}
+  format="webp"
+/>
+
+<!-- Allow remote domains in astro.config.mjs -->
+// astro.config.mjs
+export default defineConfig({
+  image: {
+    domains: ['example.com', 'images.unsplash.com'],
+  },
+});`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Remote images require explicit <code>width</code> and <code>height</code>. Add allowed domains to <code>astro.config.mjs</code> to enable optimization.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Picture Component (Multiple Formats)" code={`---
+import { Picture } from 'astro:assets';
+import photo from '../assets/photo.jpg';
+---
+
+<!-- Generates <picture> with multiple <source> elements -->
+<Picture
+  src={photo}
+  alt="Photo with format fallbacks"
+  formats={['avif', 'webp']}
+  widths={[400, 800]}
+  sizes="(max-width: 640px) 400px, 800px"
+/>`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Use <code>Picture</code> to serve AVIF to browsers that support it, WebP as fallback, and JPEG as last resort. Best image quality at smallest file sizes.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Background Images with getImage()" code={`---
+import { getImage } from 'astro:assets';
+import bgImage from '../assets/background.jpg';
+
+const optimized = await getImage({
+  src: bgImage,
+  width: 1920,
+  format: 'webp',
+});
+---
+
+<div style={\`background-image: url('\${optimized.src}')\`}
+     class="h-96 bg-cover bg-center">
+  <h1>Hero Content</h1>
+</div>`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">For CSS background images or other non-<code>&lt;img&gt;</code> uses, call <code>getImage()</code> to get an optimized URL you can use anywhere.</p>
+    </div>
+  </Demo>
+
+  <Demo title="When to Use Image Optimization" code={`<!-- ALWAYS use for: -->
+<!-- Local images in src/assets/ → import + Image component -->
+<!-- Hero images, product photos, blog images -->
+
+<!-- Use getImage() for: -->
+<!-- CSS background images, og:image meta tags -->
+
+<!-- Skip optimization for: -->
+<!-- SVGs (already tiny, no raster to optimize) -->
+<!-- Icons (use inline SVG instead) -->
+<!-- External CDN images already optimized (Cloudflare Images, etc.) -->`}>
+    <div class="space-y-3">
+      <div class="flex items-start gap-2">
+        <span class="text-green-600 font-bold text-sm mt-0.5">Use when:</span>
+        <p class="text-sm text-neutral-600">Any raster image (JPEG, PNG, WebP). Especially important for hero images, product photos, and above-the-fold content.</p>
+      </div>
+      <div class="flex items-start gap-2">
+        <span class="text-red-600 font-bold text-sm mt-0.5">Skip when:</span>
+        <p class="text-sm text-neutral-600">SVGs, inline icons, or images already optimized by an external CDN. Don't double-optimize.</p>
+      </div>
+    </div>
+  </Demo>
+
+</ComponentLayout>

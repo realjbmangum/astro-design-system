@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const features = [
+  { href: '/astro/view-transitions', label: 'View Transitions', description: 'Smooth page transitions with zero JavaScript', tag: 'Built-in' },
+  { href: '/astro/islands', label: 'Islands Architecture', description: 'Interactive React components in static pages', tag: 'Core concept' },
+  { href: '/astro/content-collections', label: 'Content Collections', description: 'Type-safe content with schema validation', tag: 'Data' },
+  { href: '/astro/dynamic-routes', label: 'Dynamic Routes', description: 'Parameterized pages with [slug] and [...rest]', tag: 'Routing' },
+  { href: '/astro/image-optimization', label: 'Image Optimization', description: 'Automatic resizing, format conversion, lazy loading', tag: 'Performance' },
+  { href: '/astro/middleware', label: 'Middleware', description: 'Auth checks, redirects, and header injection', tag: 'Server' },
+  { href: '/astro/api-routes', label: 'API Routes', description: 'JSON endpoints with src/pages/api/', tag: 'Server' },
+  { href: '/astro/glob-patterns', label: 'Glob Patterns', description: 'Import multiple files with Astro.glob() and import.meta.glob()', tag: 'Data' },
+];
+---
+
+<BaseLayout title="Astro Features">
+  <div class="max-w-4xl mx-auto px-8 py-12">
+    <div class="mb-10">
+      <h1 class="text-3xl font-bold text-neutral-900 mb-2">Astro Features</h1>
+      <p class="text-lg text-neutral-500">Live demos and implementation guides for the Astro features used across the portfolio. Each page shows when to use the feature and provides copyable code.</p>
+    </div>
+
+    <div class="grid gap-4">
+      {features.map((feature) => (
+        <a href={feature.href} class="group flex items-start gap-4 p-5 rounded-xl border border-neutral-200 hover:border-primary-300 hover:bg-primary-50/50 transition-all">
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <h2 class="text-base font-semibold text-neutral-900 group-hover:text-primary-700">{feature.label}</h2>
+              <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-neutral-100 text-neutral-500">{feature.tag}</span>
+            </div>
+            <p class="text-sm text-neutral-500">{feature.description}</p>
+          </div>
+          <svg class="w-5 h-5 text-neutral-300 group-hover:text-primary-400 mt-1 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

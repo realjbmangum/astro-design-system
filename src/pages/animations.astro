@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Demo from '../components/Demo.astro';
+---
+
+<BaseLayout title="Animations">
+  <div class="max-w-4xl mx-auto px-8 py-12">
+    <div class="mb-10">
+      <h1 class="text-3xl font-bold text-neutral-900 mb-2">Animations</h1>
+      <p class="text-lg text-neutral-500">Scroll reveal, hover effects, loading states, and transition utilities.</p>
+    </div>
+
+    <div class="space-y-10">
+
+      <Demo title="Fade In" code={`<div class="animate-fade-in">
+  Fades in with a subtle upward motion.
+</div>
+
+/* CSS */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fade-in 0.4s ease-out; }`}>
+        <div class="animate-fade-in rounded-lg bg-primary-50 border border-primary-200 p-4 text-sm text-primary-700">
+          This element fades in with a subtle upward motion on page load.
+        </div>
+      </Demo>
+
+      <Demo title="Slide Up" code={`<div class="animate-slide-up">
+  Slides up from below.
+</div>
+
+/* CSS */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up { animation: slide-up 0.5s ease-out; }`}>
+        <div class="animate-slide-up rounded-lg bg-green-50 border border-green-200 p-4 text-sm text-green-700">
+          This element slides up with a more pronounced motion.
+        </div>
+      </Demo>
+
+      <Demo title="Scale In" code={`<div class="animate-scale-in">
+  Scales in from slightly smaller.
+</div>
+
+/* CSS */
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in { animation: scale-in 0.3s ease-out; }`}>
+        <div class="animate-scale-in rounded-lg bg-purple-50 border border-purple-200 p-4 text-sm text-purple-700">
+          This element scales in from 95% to 100% size.
+        </div>
+      </Demo>
+
+      <Demo title="Hover Effects" code={`<!-- Lift on hover -->
+<div class="transition-all hover:shadow-lg hover:-translate-y-0.5">
+  Lifts on hover
+</div>
+
+<!-- Scale on hover -->
+<div class="transition-transform hover:scale-105">
+  Scales on hover
+</div>
+
+<!-- Border color change -->
+<div class="border border-neutral-200 transition-colors hover:border-primary-300">
+  Border changes on hover
+</div>`}>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 text-center transition-all hover:shadow-lg hover:-translate-y-0.5 cursor-pointer">
+            <div class="text-sm font-medium text-neutral-700">Lift</div>
+            <div class="text-xs text-neutral-400 mt-1">hover:-translate-y-0.5</div>
+          </div>
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 text-center transition-transform hover:scale-105 cursor-pointer">
+            <div class="text-sm font-medium text-neutral-700">Scale</div>
+            <div class="text-xs text-neutral-400 mt-1">hover:scale-105</div>
+          </div>
+          <div class="rounded-xl border border-neutral-200 bg-white p-6 text-center transition-colors hover:border-primary-300 hover:bg-primary-50 cursor-pointer">
+            <div class="text-sm font-medium text-neutral-700">Color</div>
+            <div class="text-xs text-neutral-400 mt-1">hover:border-primary-300</div>
+          </div>
+        </div>
+      </Demo>
+
+      <Demo title="Loading States" code={`<!-- Spinner -->
+<svg class="w-6 h-6 animate-spin text-primary-600" fill="none" viewBox="0 0 24 24">
+  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+</svg>
+
+<!-- Pulse skeleton -->
+<div class="animate-pulse bg-neutral-200 h-4 rounded"></div>
+
+<!-- Soft pulse -->
+<div class="animate-pulse-soft">Pulsing text</div>
+
+<!-- Gentle bounce -->
+<div class="animate-bounce-gentle">Bouncing element</div>`}>
+        <div class="flex items-center gap-8">
+          <div class="text-center">
+            <svg class="w-8 h-8 animate-spin text-primary-600 mx-auto" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+            <div class="text-xs text-neutral-400 mt-2">animate-spin</div>
+          </div>
+          <div class="text-center flex-1">
+            <div class="space-y-2">
+              <div class="animate-pulse bg-neutral-200 h-4 rounded w-full"></div>
+              <div class="animate-pulse bg-neutral-200 h-4 rounded w-3/4"></div>
+              <div class="animate-pulse bg-neutral-200 h-4 rounded w-1/2"></div>
+            </div>
+            <div class="text-xs text-neutral-400 mt-2">animate-pulse skeleton</div>
+          </div>
+          <div class="text-center">
+            <div class="animate-pulse-soft text-primary-600 font-medium">Pulse Soft</div>
+            <div class="text-xs text-neutral-400 mt-2">animate-pulse-soft</div>
+          </div>
+          <div class="text-center">
+            <div class="animate-bounce-gentle w-8 h-8 bg-primary-600 rounded-full mx-auto"></div>
+            <div class="text-xs text-neutral-400 mt-2">animate-bounce-gentle</div>
+          </div>
+        </div>
+      </Demo>
+
+      <Demo title="Scroll Reveal" code={`<!-- Add .reveal class, then trigger with JS -->
+<div class="reveal">This fades in when scrolled into view</div>
+
+<!-- CSS -->
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+<!-- JS (add to page) -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>`}>
+        <div class="space-y-4">
+          <div class="reveal visible rounded-lg bg-neutral-50 border border-neutral-200 p-4 text-sm text-neutral-700">
+            Element 1 -- revealed (uses <code>.reveal.visible</code>)
+          </div>
+          <div class="reveal visible rounded-lg bg-neutral-50 border border-neutral-200 p-4 text-sm text-neutral-700" style="transition-delay: 0.1s">
+            Element 2 -- staggered with <code>transition-delay: 0.1s</code>
+          </div>
+          <div class="reveal visible rounded-lg bg-neutral-50 border border-neutral-200 p-4 text-sm text-neutral-700" style="transition-delay: 0.2s">
+            Element 3 -- staggered with <code>transition-delay: 0.2s</code>
+          </div>
+        </div>
+      </Demo>
+
+      <Demo title="Transition Utilities" code={`<!-- Color transitions -->
+<button class="transition-colors hover:bg-primary-700">Smooth color</button>
+
+<!-- All transitions -->
+<div class="transition-all hover:shadow-lg">Smooth everything</div>
+
+<!-- Transform transitions -->
+<div class="transition-transform hover:scale-105">Smooth scale</div>
+
+<!-- Custom duration -->
+<div class="transition-all duration-300">300ms transition</div>
+<div class="transition-all duration-500">500ms transition</div>`}>
+        <div class="flex flex-wrap gap-3">
+          <button class="px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-lg transition-colors duration-200 hover:bg-primary-700">transition-colors</button>
+          <button class="px-4 py-2 border border-neutral-200 text-sm font-medium rounded-lg transition-all duration-200 hover:shadow-lg hover:border-primary-300">transition-all</button>
+          <button class="px-4 py-2 bg-neutral-100 text-sm font-medium rounded-lg transition-transform duration-200 hover:scale-110">transition-transform</button>
+          <button class="px-4 py-2 bg-neutral-100 text-sm font-medium rounded-lg transition-opacity duration-500 hover:opacity-50">transition-opacity</button>
+        </div>
+      </Demo>
+
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,47 @@
+## Session - 2026-02-15
+
+**Completed:**
+- Full design system site built from scratch (all 3 phases)
+- 34 pages total: homepage, 3 foundations, 15 components, 6 layouts, 9 Astro features
+- CSS custom property color system with 4 swappable theme presets
+- 3 React islands: CopyButton, Counter (hydration demo), ThemeSwitcher
+- View Transitions enabled site-wide
+- Sidebar navigation with grouped sections
+- Every component page has live previews + copyable code blocks
+- Build passes with zero errors (964ms build time)
+- Visually verified: homepage, buttons, colors (theme switching), islands (counter interaction)
+
+**Files Created:**
+- package.json, astro.config.mjs, tailwind.config.mjs, tsconfig.json
+- src/styles/global.css — Design tokens, themes, animations
+- src/layouts/BaseLayout.astro — Sidebar shell + View Transitions
+- src/layouts/ComponentLayout.astro — Page header + demo wrapper
+- src/components/Sidebar.astro — Left nav with all links
+- src/components/Demo.astro — Preview + code block
+- src/components/CodeBlock.astro — Code + copy button
+- src/components/islands/CopyButton.tsx — Copy-to-clipboard
+- src/components/islands/Counter.tsx — Hydration demo
+- src/components/islands/ThemeSwitcher.tsx — Palette swapper
+- src/pages/index.astro — Dashboard
+- src/pages/colors.astro, typography.astro, animations.astro — Foundations
+- src/pages/components/*.astro — 15 component pages
+- src/pages/layouts/*.astro — 6 layout pages
+- src/pages/astro/*.astro — 9 Astro feature pages
+- CLAUDE.md — Project docs
+
+**Decisions:**
+- Used CSS custom properties for colors (not Tailwind presets) so themes swap without class rewrites
+- Tailwind 3 (not 4) for compatibility with @astrojs/tailwind
+- React for islands (already familiar from LoveNotes)
+- Static build (no SSR needed for a reference site)
+- Apple-clean aesthetic with #0071e3 blue as default palette
+
+**Next Steps:**
+- [ ] Deploy to Cloudflare Pages
+- [ ] Add Content Collections config.ts for component metadata
+- [ ] Add favicon
+- [ ] Consider adding search functionality
+
+**Gotchas:**
+- Astro 5 auto-generates content collections for folders without config.ts (shows deprecation warning)
+- Empty content/docs/ folder triggers a warning — either add .md files or remove the folder

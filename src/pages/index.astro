@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const sections = [
+  {
+    title: 'Foundations',
+    description: 'Color system, typography, and animations',
+    links: [
+      { href: '/colors', label: 'Colors', count: '4 palettes' },
+      { href: '/typography', label: 'Typography', count: '6 scales' },
+      { href: '/animations', label: 'Animations', count: '8 effects' },
+    ],
+  },
+  {
+    title: 'Components',
+    description: 'Copy-paste UI patterns with Tailwind',
+    links: [
+      { href: '/components/buttons', label: 'Buttons', count: '12 variants' },
+      { href: '/components/cards', label: 'Cards', count: '6 variants' },
+      { href: '/components/heroes', label: 'Heroes', count: '5 variants' },
+      { href: '/components/forms', label: 'Forms', count: '8 patterns' },
+      { href: '/components/navigation', label: 'Navigation', count: '4 patterns' },
+      { href: '/components/badges', label: 'Badges', count: '5 styles' },
+      { href: '/components/pricing-tables', label: 'Pricing', count: '3 layouts' },
+      { href: '/components/faq-accordions', label: 'FAQ', count: '3 styles' },
+      { href: '/components/testimonials', label: 'Testimonials', count: '4 layouts' },
+      { href: '/components/cta-sections', label: 'CTAs', count: '4 variants' },
+      { href: '/components/feature-grids', label: 'Features', count: '4 layouts' },
+      { href: '/components/stats', label: 'Stats', count: '4 styles' },
+      { href: '/components/footers', label: 'Footers', count: '3 layouts' },
+      { href: '/components/comparison-tables', label: 'Comparisons', count: '2 layouts' },
+    ],
+  },
+  {
+    title: 'Layout Patterns',
+    description: 'Full-page templates for common site types',
+    links: [
+      { href: '/layouts/marketing-homepage', label: 'Marketing Homepage', count: 'template' },
+      { href: '/layouts/directory-listing', label: 'Directory Listing', count: 'template' },
+      { href: '/layouts/detail-page', label: 'Detail Page', count: 'template' },
+      { href: '/layouts/blog-post', label: 'Blog Post', count: 'template' },
+      { href: '/layouts/landing-page', label: 'Landing Page', count: 'template' },
+    ],
+  },
+  {
+    title: 'Astro Features',
+    description: 'Live demos of features you should be using',
+    links: [
+      { href: '/astro/view-transitions', label: 'View Transitions', count: 'demo' },
+      { href: '/astro/islands', label: 'Islands Architecture', count: 'demo' },
+      { href: '/astro/content-collections', label: 'Content Collections', count: 'demo' },
+      { href: '/astro/dynamic-routes', label: 'Dynamic Routes', count: 'guide' },
+      { href: '/astro/image-optimization', label: 'Image Optimization', count: 'guide' },
+      { href: '/astro/middleware', label: 'Middleware', count: 'guide' },
+      { href: '/astro/api-routes', label: 'API Routes', count: 'guide' },
+      { href: '/astro/glob-patterns', label: 'Glob Patterns', count: 'guide' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Home">
+  <div class="max-w-5xl mx-auto px-8 py-12">
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold text-neutral-900 mb-3">Design System</h1>
+      <p class="text-xl text-neutral-500 max-w-2xl">
+        A browsable reference for every UI component, layout pattern, and Astro feature
+        used across the portfolio. Browse, preview, copy.
+      </p>
+    </div>
+
+    <div class="space-y-12">
+      {sections.map((section) => (
+        <section>
+          <div class="mb-4">
+            <h2 class="text-xl font-semibold text-neutral-900">{section.title}</h2>
+            <p class="text-sm text-neutral-500">{section.description}</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            {section.links.map((link) => (
+              <a
+                href={link.href}
+                class="group block p-4 rounded-lg border border-neutral-200 hover:border-primary-300 hover:bg-primary-50 transition-all"
+              >
+                <div class="text-sm font-medium text-neutral-900 group-hover:text-primary-700">
+                  {link.label}
+                </div>
+                <div class="text-xs text-neutral-400 mt-0.5">{link.count}</div>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

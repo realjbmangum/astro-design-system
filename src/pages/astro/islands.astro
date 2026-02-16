@@ -1,0 +1,114 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+import Counter from '../../components/islands/Counter.tsx';
+---
+
+<ComponentLayout title="Islands Architecture" description="Add interactive React/Preact/Svelte components to otherwise static pages. Only the interactive parts ship JavaScript.">
+
+  <div class="p-4 rounded-lg bg-primary-50 border border-primary-200">
+    <p class="text-sm text-primary-800"><strong>Live demo:</strong> The three counters below each use a different hydration directive. Open your Network tab to see how they load differently.</p>
+  </div>
+
+  <Demo title="client:load — Hydrate Immediately" code={`---
+import Counter from '../components/islands/Counter.tsx';
+---
+
+<!-- Hydrates as soon as the page loads -->
+<!-- Use for: above-the-fold interactive content -->
+<Counter label="Immediate" client:load />`}>
+    <div class="space-y-3">
+      <Counter label="Immediate (client:load)" client:load />
+      <p class="text-sm text-neutral-500">This counter is interactive immediately. JavaScript loads and executes on page load.</p>
+    </div>
+  </Demo>
+
+  <Demo title="client:idle — Hydrate When Browser Is Idle" code={`---
+import Counter from '../components/islands/Counter.tsx';
+---
+
+<!-- Hydrates when the browser's main thread is free -->
+<!-- Use for: below-the-fold components, secondary interactions -->
+<Counter label="Idle" client:idle />`}>
+    <div class="space-y-3">
+      <Counter label="Idle (client:idle)" client:idle />
+      <p class="text-sm text-neutral-500">This counter waits until the browser is idle before hydrating. Better for performance — doesn't block initial render.</p>
+    </div>
+  </Demo>
+
+  <Demo title="client:visible — Hydrate When Scrolled Into View" code={`---
+import Counter from '../components/islands/Counter.tsx';
+---
+
+<!-- Hydrates only when the element enters the viewport -->
+<!-- Use for: components far down the page, modals, tabs -->
+<Counter label="Visible" client:visible />`}>
+    <div class="space-y-3">
+      <Counter label="Visible (client:visible)" client:visible />
+      <p class="text-sm text-neutral-500">This counter only hydrates when you scroll it into view. Best for components far down the page.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Counter Island Source" code={`// src/components/islands/Counter.tsx
+import { useState } from 'react';
+
+export default function Counter({ label = 'Counter' }: { label?: string }) {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div className="inline-flex items-center gap-3 px-4 py-2 rounded-lg border border-neutral-200 bg-white">
+      <span className="text-sm font-medium text-neutral-700">{label}:</span>
+      <span className="text-lg font-bold text-primary-600 min-w-[2ch] text-center">{count}</span>
+      <button
+        onClick={() => setCount(count + 1)}
+        className="px-2.5 py-1 text-sm font-medium rounded-md bg-primary-600 text-white hover:bg-primary-700 transition-colors"
+      >
+        +
+      </button>
+    </div>
+  );
+}`}>
+    <p class="text-sm text-neutral-600">A simple React component. Astro handles the hydration — the component itself doesn't need to know about it.</p>
+  </Demo>
+
+  <Demo title="When to Use Each Directive" code={`<!-- client:load → Above-the-fold interactive elements -->
+<!-- Examples: search bars, nav menus, auth forms -->
+<SearchBar client:load />
+
+<!-- client:idle → Important but not urgent interactions -->
+<!-- Examples: copy buttons, share buttons, theme toggles -->
+<CopyButton client:idle />
+
+<!-- client:visible → Below-the-fold or hidden components -->
+<!-- Examples: comment sections, charts, footer widgets -->
+<CommentSection client:visible />
+
+<!-- client:media → Only hydrate at certain screen sizes -->
+<MobileMenu client:media="(max-width: 768px)" />
+
+<!-- client:only="react" → Never SSR, client-render only -->
+<!-- Use for: components that use browser-only APIs -->
+<MapWidget client:only="react" />`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Choose the most lazy directive that still works for your use case. Less JavaScript = faster pages.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-neutral-200">
+              <th class="text-left py-2 pr-4 font-medium text-neutral-700">Directive</th>
+              <th class="text-left py-2 font-medium text-neutral-700">When JS Loads</th>
+            </tr>
+          </thead>
+          <tbody class="text-neutral-600">
+            <tr class="border-b border-neutral-100"><td class="py-1.5 pr-4"><code>client:load</code></td><td>Page load</td></tr>
+            <tr class="border-b border-neutral-100"><td class="py-1.5 pr-4"><code>client:idle</code></td><td>Browser idle</td></tr>
+            <tr class="border-b border-neutral-100"><td class="py-1.5 pr-4"><code>client:visible</code></td><td>Scrolled into view</td></tr>
+            <tr class="border-b border-neutral-100"><td class="py-1.5 pr-4"><code>client:media</code></td><td>Media query matches</td></tr>
+            <tr><td class="py-1.5 pr-4"><code>client:only</code></td><td>Page load (no SSR)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Demo>
+
+</ComponentLayout>

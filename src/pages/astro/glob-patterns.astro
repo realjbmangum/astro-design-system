@@ -1,0 +1,175 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+
+const codeGlobBasic = `---
+// Import all Markdown files from a directory
+const posts = await Astro.glob('./blog/*.md');
+
+// Each item has:
+// - frontmatter: the parsed YAML front matter
+// - url: '/blog/my-post'
+// - Content: rendered Markdown component
+
+// Sort by date
+const sorted = posts.sort(
+  (a, b) => new Date(b.frontmatter.date) - new Date(a.frontmatter.date)
+);
+---
+
+<ul>
+  {sorted.map((post) => (
+    <li>
+      <a href={post.url}>{post.frontmatter.title}</a>
+    </li>
+  ))}
+</ul>`;
+
+const codeImportMeta = `---
+// Lazy loading (default) — modules loaded on demand
+const modules = import.meta.glob('./data/*.json');
+// Returns an object of path -> loader functions
+
+// Load all modules
+const entries = await Promise.all(
+  Object.entries(modules).map(async ([path, loader]) => {
+    const mod = await loader();
+    return { path, data: mod.default };
+  })
+);
+
+// Eager loading — all modules loaded immediately
+const eagerModules = import.meta.glob('./data/*.json', { eager: true });
+// Returns an object of path -> module objects
+---
+
+{Object.entries(eagerModules).map(([path, mod]) => (
+  <div>
+    <h3>{path}</h3>
+    <pre>{JSON.stringify(mod.default, null, 2)}</pre>
+  </div>
+))}`;
+
+const codeGlobJson = `---
+// Load all JSON seed data
+const dataFiles = import.meta.glob('./data/seeds/*.json', { eager: true });
+
+const allItems = Object.values(dataFiles).flatMap(
+  (mod) => mod.default
+);
+// Merges arrays from multiple JSON files into one list
+---
+
+<p>Total items: {allItems.length}</p>`;
+
+const codeGlobComponents = `---
+// Dynamically import all icon components
+const iconModules = import.meta.glob('./icons/*.astro', { eager: true });
+
+const icons = Object.entries(iconModules).map(([path, mod]) => ({
+  name: path.replace('./icons/', '').replace('.astro', ''),
+  Component: mod.default,
+}));
+---
+
+<div class="grid grid-cols-4 gap-4">
+  {icons.map(({ name, Component }) => (
+    <div class="text-center">
+      <Component />
+      <span class="text-xs">{name}</span>
+    </div>
+  ))}
+</div>`;
+
+const codePatterns = `// Match all .md files in a directory
+'./blog/*.md'
+
+// Match nested directories too
+'./content/**/*.md'
+
+// Match specific extensions
+'./data/*.{json,yaml}'
+
+// Match multiple directories
+'./{blog,docs}/**/*.md'
+
+// Negative patterns (exclude)
+import.meta.glob(['./src/**/*.ts', '!./src/**/*.test.ts'])`;
+
+const codeComparison = `// Astro.glob() — Astro-specific, simpler API
+// Awaitable (returns a promise)
+// Auto-resolves modules
+// Only works in .astro files
+// Pattern must be a string literal
+const posts = await Astro.glob('./blog/*.md');
+
+// import.meta.glob() — Vite native, more flexible
+// Works in .ts, .tsx, .astro files
+// Supports eager/lazy loading
+// Supports negative patterns
+// Returns module loaders by default (need to await each)
+const mods = import.meta.glob('./blog/*.md', { eager: true });`;
+---
+
+<ComponentLayout title="Glob Patterns" description="Import multiple files at once with Astro.glob() and import.meta.glob(). Useful for pulling in data, components, or content dynamically.">
+
+  <Demo title="Astro.glob() — Simple Import" code={codeGlobBasic}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600"><code>Astro.glob()</code> returns an array of module objects. For Markdown files, you get <code>frontmatter</code>, <code>url</code>, and a <code>Content</code> component. The glob pattern must be a string literal — no variables.</p>
+    </div>
+  </Demo>
+
+  <Demo title="import.meta.glob() — Vite Native" code={codeImportMeta}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600"><code>import.meta.glob()</code> is Vite's native glob import. Use <code>{"{ eager: true }"}</code> for build-time loading, or the default lazy mode for code-splitting.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Glob JSON Data Files" code={codeGlobJson}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Combine <code>import.meta.glob()</code> with <code>flatMap()</code> to merge multiple data files. Great for seed data split across multiple JSON files.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Glob Astro Components" code={codeGlobComponents}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Glob Astro components to build dynamic galleries, icon sets, or component libraries. Access the default export to render each component.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Glob Patterns Reference" code={codePatterns}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Glob patterns follow standard syntax. Use <code>*</code> for single directory, <code>**</code> for recursive, <code>{"{}"}</code> for alternatives, and <code>!</code> for exclusions.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-neutral-200">
+              <th class="text-left py-2 pr-4 font-medium text-neutral-700">Pattern</th>
+              <th class="text-left py-2 font-medium text-neutral-700">Matches</th>
+            </tr>
+          </thead>
+          <tbody class="text-neutral-600">
+            <tr class="border-b border-neutral-100"><td class="py-1.5 pr-4"><code>*.md</code></td><td>Files in current dir</td></tr>
+            <tr class="border-b border-neutral-100"><td class="py-1.5 pr-4"><code>**/*.md</code></td><td>Files in all subdirs</td></tr>
+            <tr class="border-b border-neutral-100"><td class="py-1.5 pr-4"><code>{"*.{json,yaml}"}</code></td><td>Multiple extensions</td></tr>
+            <tr><td class="py-1.5 pr-4"><code>!**/*.test.ts</code></td><td>Exclude pattern</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Demo>
+
+  <Demo title="Astro.glob() vs import.meta.glob()" code={codeComparison}>
+    <div class="space-y-3">
+      <div class="flex items-start gap-2">
+        <span class="text-green-600 font-bold text-sm mt-0.5">Use Astro.glob():</span>
+        <p class="text-sm text-neutral-600">Quick imports in <code>.astro</code> files. Simpler API, auto-resolved modules.</p>
+      </div>
+      <div class="flex items-start gap-2">
+        <span class="text-primary-600 font-bold text-sm mt-0.5">Use import.meta.glob():</span>
+        <p class="text-sm text-neutral-600">More control needed — lazy loading, negative patterns, or use in <code>.ts</code>/<code>.tsx</code> files.</p>
+      </div>
+    </div>
+  </Demo>
+
+</ComponentLayout>

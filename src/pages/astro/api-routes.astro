@@ -1,0 +1,175 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+---
+
+<ComponentLayout title="API Routes" description="Create JSON endpoints with TypeScript files in src/pages/api/. Perfect for form handlers, webhooks, and data APIs.">
+
+  <Demo title="Basic GET Endpoint" code={`// src/pages/api/health.ts
+import type { APIRoute } from 'astro';
+
+export const GET: APIRoute = async () => {
+  return new Response(
+    JSON.stringify({ status: 'ok', timestamp: Date.now() }),
+    {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    }
+  );
+};
+
+// Access at: /api/health`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Export named functions matching HTTP methods — <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>. Return a <code>Response</code> object.</p>
+    </div>
+  </Demo>
+
+  <Demo title="POST with Request Body" code={`// src/pages/api/contact.ts
+import type { APIRoute } from 'astro';
+
+export const POST: APIRoute = async ({ request }) => {
+  const body = await request.json();
+  const { name, email, message } = body;
+
+  // Validate
+  if (!name || !email || !message) {
+    return new Response(
+      JSON.stringify({ error: 'All fields are required' }),
+      { status: 400, headers: { 'Content-Type': 'application/json' } }
+    );
+  }
+
+  // Save to database, send email, etc.
+  await saveContact({ name, email, message });
+
+  return new Response(
+    JSON.stringify({ success: true }),
+    { status: 200, headers: { 'Content-Type': 'application/json' } }
+  );
+};`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Access the request body with <code>request.json()</code> or <code>request.formData()</code>. Always validate input before processing.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Form Handler (FormData)" code={`// src/pages/api/subscribe.ts
+import type { APIRoute } from 'astro';
+
+export const POST: APIRoute = async ({ request }) => {
+  const formData = await request.formData();
+  const email = formData.get('email')?.toString();
+
+  if (!email || !email.includes('@')) {
+    return new Response(
+      JSON.stringify({ error: 'Valid email required' }),
+      { status: 400 }
+    );
+  }
+
+  // Add to mailing list...
+
+  // Redirect back with success message
+  return new Response(null, {
+    status: 302,
+    headers: { Location: '/?subscribed=true' },
+  });
+};`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Use <code>request.formData()</code> for HTML form submissions. Return a redirect for traditional form flows, or JSON for fetch-based forms.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Dynamic API Routes" code={`// src/pages/api/stores/[id].ts
+import type { APIRoute } from 'astro';
+
+export const GET: APIRoute = async ({ params, locals }) => {
+  const db = locals.runtime.env.DB;
+  const store = await db
+    .prepare('SELECT * FROM stores WHERE id = ?')
+    .bind(params.id)
+    .first();
+
+  if (!store) {
+    return new Response(
+      JSON.stringify({ error: 'Store not found' }),
+      { status: 404 }
+    );
+  }
+
+  return new Response(JSON.stringify(store), {
+    headers: { 'Content-Type': 'application/json' },
+  });
+};
+
+export const DELETE: APIRoute = async ({ params, locals }) => {
+  const db = locals.runtime.env.DB;
+  await db
+    .prepare('DELETE FROM stores WHERE id = ?')
+    .bind(params.id)
+    .run();
+
+  return new Response(null, { status: 204 });
+};`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Use bracket notation for dynamic segments — same as page routes. Access params with <code>params.id</code>. Export multiple methods for RESTful endpoints.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Stripe Webhook Example" code={`// src/pages/api/webhook.ts
+import type { APIRoute } from 'astro';
+import Stripe from 'stripe';
+
+export const POST: APIRoute = async ({ request, locals }) => {
+  const stripe = new Stripe(locals.runtime.env.STRIPE_SECRET_KEY);
+  const sig = request.headers.get('stripe-signature');
+  const body = await request.text();
+
+  let event: Stripe.Event;
+  try {
+    event = stripe.webhooks.constructEvent(
+      body, sig!, locals.runtime.env.STRIPE_WEBHOOK_SECRET
+    );
+  } catch (err) {
+    return new Response('Invalid signature', { status: 400 });
+  }
+
+  switch (event.type) {
+    case 'checkout.session.completed':
+      // Activate subscription
+      break;
+    case 'customer.subscription.deleted':
+      // Deactivate subscription
+      break;
+  }
+
+  return new Response(JSON.stringify({ received: true }), {
+    headers: { 'Content-Type': 'application/json' },
+  });
+};`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Real-world example: Stripe webhook handler. Use <code>request.text()</code> for raw body when signature verification requires it.</p>
+    </div>
+  </Demo>
+
+  <Demo title="When to Use API Routes" code={`<!-- GOOD: Form handlers (contact, subscribe, checkout) -->
+<!-- GOOD: Webhooks (Stripe, SendGrid, GitHub) -->
+<!-- GOOD: Internal data APIs for client-side fetch -->
+<!-- GOOD: Proxy for external APIs (hide API keys) -->
+
+<!-- SKIP: Static data that doesn't change -->
+<!-- Use Content Collections or build-time fetch instead -->
+<!-- SKIP: Complex REST APIs with many resources -->
+<!-- Use a dedicated API framework (Hono, Express) -->`}>
+    <div class="space-y-3">
+      <div class="flex items-start gap-2">
+        <span class="text-green-600 font-bold text-sm mt-0.5">Use when:</span>
+        <p class="text-sm text-neutral-600">You need server-side logic — form handling, webhooks, API proxying. Requires <code>output: 'server'</code> or <code>output: 'hybrid'</code>.</p>
+      </div>
+      <div class="flex items-start gap-2">
+        <span class="text-red-600 font-bold text-sm mt-0.5">Skip when:</span>
+        <p class="text-sm text-neutral-600">Building a static site. Use build-time data fetching in frontmatter instead.</p>
+      </div>
+    </div>
+  </Demo>
+
+</ComponentLayout>

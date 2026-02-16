@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Demo from '../components/Demo.astro';
+import ThemeSwitcher from '../components/islands/ThemeSwitcher.tsx';
+---
+
+<BaseLayout title="Colors">
+  <div class="max-w-4xl mx-auto px-8 py-12">
+    <div class="mb-10">
+      <h1 class="text-3xl font-bold text-neutral-900 mb-2">Colors</h1>
+      <p class="text-lg text-neutral-500">Primary palette, neutrals, and semantic colors. Switch themes to see variables update live.</p>
+    </div>
+
+    <div class="space-y-10">
+
+      <Demo title="Theme Switcher" code={`<!-- Themes set data-theme on <html> -->
+<!-- Default: Ocean Blue | forest | purple | sunset -->
+<html data-theme="forest">
+
+<!-- In Astro, use the React island: -->
+<ThemeSwitcher client:load />`}>
+        <ThemeSwitcher client:load />
+      </Demo>
+
+      <Demo title="Primary Scale" code={`<!-- Primary colors adapt to the active theme -->
+<div class="bg-primary-50">50</div>
+<div class="bg-primary-100">100</div>
+<div class="bg-primary-200">200</div>
+<div class="bg-primary-300">300</div>
+<div class="bg-primary-400">400</div>
+<div class="bg-primary-500">500</div>
+<div class="bg-primary-600">600</div>   <!-- Main brand color -->
+<div class="bg-primary-700">700</div>
+<div class="bg-primary-800">800</div>
+<div class="bg-primary-900">900</div>
+<div class="bg-primary-950">950</div>`}>
+        <div class="grid grid-cols-11 gap-1">
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-primary-50"></div>
+            <span class="text-xs text-neutral-500 mt-1">50</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-primary-100"></div>
+            <span class="text-xs text-neutral-500 mt-1">100</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-primary-200"></div>
+            <span class="text-xs text-neutral-500 mt-1">200</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-primary-300"></div>
+            <span class="text-xs text-neutral-500 mt-1">300</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-primary-400"></div>
+            <span class="text-xs text-neutral-500 mt-1">400</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-primary-500"></div>
+            <span class="text-xs text-neutral-500 mt-1">500</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-primary-600"></div>
+            <span class="text-xs text-neutral-500 mt-1">600</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-primary-700"></div>
+            <span class="text-xs text-neutral-500 mt-1">700</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-primary-800"></div>
+            <span class="text-xs text-neutral-500 mt-1">800</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-primary-900"></div>
+            <span class="text-xs text-neutral-500 mt-1">900</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-primary-950"></div>
+            <span class="text-xs text-neutral-500 mt-1">950</span>
+          </div>
+        </div>
+      </Demo>
+
+      <Demo title="Neutral Scale" code={`<div class="bg-neutral-50">50</div>
+<div class="bg-neutral-100">100</div>
+<div class="bg-neutral-200">200</div>
+<div class="bg-neutral-300">300</div>
+<div class="bg-neutral-400">400</div>
+<div class="bg-neutral-500">500</div>
+<div class="bg-neutral-600">600</div>
+<div class="bg-neutral-700">700</div>
+<div class="bg-neutral-800">800</div>
+<div class="bg-neutral-900">900</div>
+<div class="bg-neutral-950">950</div>`}>
+        <div class="grid grid-cols-11 gap-1">
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-neutral-50 border border-neutral-200"></div>
+            <span class="text-xs text-neutral-500 mt-1">50</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-neutral-100"></div>
+            <span class="text-xs text-neutral-500 mt-1">100</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-neutral-200"></div>
+            <span class="text-xs text-neutral-500 mt-1">200</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-neutral-300"></div>
+            <span class="text-xs text-neutral-500 mt-1">300</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-neutral-400"></div>
+            <span class="text-xs text-neutral-500 mt-1">400</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-neutral-500"></div>
+            <span class="text-xs text-neutral-500 mt-1">500</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-neutral-600"></div>
+            <span class="text-xs text-neutral-500 mt-1">600</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-neutral-700"></div>
+            <span class="text-xs text-neutral-500 mt-1">700</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-neutral-800"></div>
+            <span class="text-xs text-neutral-500 mt-1">800</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-neutral-900"></div>
+            <span class="text-xs text-neutral-500 mt-1">900</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-full aspect-square rounded-lg bg-neutral-950"></div>
+            <span class="text-xs text-neutral-500 mt-1">950</span>
+          </div>
+        </div>
+      </Demo>
+
+      <Demo title="Semantic Colors" code={`<!-- Success -->
+<div class="bg-green-100 text-green-800">Success</div>
+<!-- Warning -->
+<div class="bg-yellow-100 text-yellow-800">Warning</div>
+<!-- Error / Danger -->
+<div class="bg-red-100 text-red-800">Error</div>
+<!-- Info -->
+<div class="bg-blue-100 text-blue-800">Info</div>`}>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-green-500 mb-2"></div>
+            <div class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Success</div>
+          </div>
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-yellow-500 mb-2"></div>
+            <div class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">Warning</div>
+          </div>
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-red-500 mb-2"></div>
+            <div class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Error</div>
+          </div>
+          <div class="text-center">
+            <div class="h-16 rounded-lg bg-blue-500 mb-2"></div>
+            <div class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">Info</div>
+          </div>
+        </div>
+      </Demo>
+
+    </div>
+  </div>
+</BaseLayout>

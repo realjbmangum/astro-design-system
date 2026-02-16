@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const components = [
+  { href: '/components/buttons', label: 'Buttons', description: 'Primary, secondary, ghost, icon buttons and button groups' },
+  { href: '/components/cards', label: 'Cards', description: 'Content cards, pricing cards, feature cards with various layouts' },
+  { href: '/components/heroes', label: 'Heroes', description: 'Full-width, split, centered, and gradient hero sections' },
+  { href: '/components/forms', label: 'Forms', description: 'Inputs, selects, checkboxes, search bars, and complete forms' },
+  { href: '/components/navigation', label: 'Navigation', description: 'Navbars, breadcrumbs, pagination, and tab navigation' },
+  { href: '/components/badges', label: 'Badges', description: 'Status indicators, labels, tags, and notification badges' },
+  { href: '/components/pricing-tables', label: 'Pricing Tables', description: 'Single tier, multi-tier, and comparison pricing layouts' },
+  { href: '/components/faq-accordions', label: 'FAQ Accordions', description: 'Expandable FAQ sections with different visual styles' },
+  { href: '/components/testimonials', label: 'Testimonials', description: 'Quote cards, avatar grids, featured testimonials' },
+  { href: '/components/cta-sections', label: 'CTA Sections', description: 'Call-to-action banners, inline CTAs, and newsletter signups' },
+  { href: '/components/feature-grids', label: 'Feature Grids', description: 'Icon grids, feature cards, and benefit lists' },
+  { href: '/components/stats', label: 'Stats', description: 'Number highlights, stat bars, and metric dashboards' },
+  { href: '/components/footers', label: 'Footers', description: 'Simple, multi-column, and full footers with newsletter' },
+  { href: '/components/comparison-tables', label: 'Comparison Tables', description: 'Feature comparison and plan comparison tables' },
+];
+---
+
+<BaseLayout title="Components">
+  <div class="max-w-4xl mx-auto px-8 py-12">
+    <div class="mb-10">
+      <h1 class="text-3xl font-bold text-neutral-900 mb-2">Components</h1>
+      <p class="text-lg text-neutral-500">
+        15 categories of copy-paste UI components built with Tailwind CSS.
+        Every component renders live with the code shown below it.
+      </p>
+    </div>
+
+    <div class="grid gap-4">
+      {components.map((component) => (
+        <a
+          href={component.href}
+          class="group flex items-center justify-between p-4 rounded-lg border border-neutral-200 hover:border-primary-300 hover:bg-primary-50 transition-all"
+        >
+          <div>
+            <div class="font-medium text-neutral-900 group-hover:text-primary-700">
+              {component.label}
+            </div>
+            <div class="text-sm text-neutral-500 mt-0.5">
+              {component.description}
+            </div>
+          </div>
+          <svg class="w-5 h-5 text-neutral-400 group-hover:text-primary-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

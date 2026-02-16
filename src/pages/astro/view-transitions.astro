@@ -1,0 +1,112 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+---
+
+<ComponentLayout title="View Transitions" description="Smooth page transitions with zero client-side JavaScript. This site uses them — notice the fade when navigating.">
+
+  <div class="p-4 rounded-lg bg-primary-50 border border-primary-200">
+    <p class="text-sm text-primary-800"><strong>Live demo:</strong> Click any link in the sidebar. The page content fades smoothly instead of doing a full reload. That's View Transitions at work.</p>
+  </div>
+
+  <Demo title="Enable View Transitions" code={`---
+// src/layouts/BaseLayout.astro
+import { ViewTransitions } from 'astro:transitions';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <ViewTransitions />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Import <code>ViewTransitions</code> from <code>astro:transitions</code> and add it to your <code>&lt;head&gt;</code>. That's it — every page using this layout gets smooth transitions.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Transition Animations" code={`<!-- Default: fade -->
+<main transition:animate="fade">
+  <slot />
+</main>
+
+<!-- Slide from right -->
+<div transition:animate="slide">
+  <slot />
+</div>
+
+<!-- No animation (instant swap) -->
+<div transition:animate="none">
+  <slot />
+</div>
+
+<!-- Custom animation -->
+<div transition:animate={{
+  old: {
+    name: 'slideOut',
+    duration: '0.3s',
+    easing: 'ease-in',
+    direction: 'reverse',
+  },
+  new: {
+    name: 'slideIn',
+    duration: '0.3s',
+    easing: 'ease-out',
+  },
+}}>
+  <slot />
+</div>`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Astro provides built-in animation presets. Apply them with <code>transition:animate</code> on any element.</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-2 py-1 text-xs rounded bg-neutral-100 text-neutral-600">fade</span>
+        <span class="px-2 py-1 text-xs rounded bg-neutral-100 text-neutral-600">slide</span>
+        <span class="px-2 py-1 text-xs rounded bg-neutral-100 text-neutral-600">none</span>
+        <span class="px-2 py-1 text-xs rounded bg-neutral-100 text-neutral-600">custom object</span>
+      </div>
+    </div>
+  </Demo>
+
+  <Demo title="Persist Elements Across Pages" code={`<!-- Shared element: give it the same transition:name on both pages -->
+<img
+  src="/hero.jpg"
+  transition:name="hero-image"
+/>
+
+<!-- Persist interactive state (e.g., video player, audio) -->
+<video transition:persist>
+  <source src="/video.mp4" type="video/mp4" />
+</video>
+
+<!-- Persist an island's React state -->
+<Counter client:load transition:persist />`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Use <code>transition:name</code> to morph shared elements between pages. Use <code>transition:persist</code> to keep an element's DOM and state intact across navigations.</p>
+    </div>
+  </Demo>
+
+  <Demo title="When to Use View Transitions" code={`<!-- GOOD: Multi-page sites with shared layouts -->
+<!-- Gives SPA-like feel without SPA complexity -->
+
+<!-- GOOD: Content sites with sidebar navigation -->
+<!-- Sidebar stays, content area transitions -->
+
+<!-- SKIP: Single-page apps (already have client routing) -->
+<!-- SKIP: Sites where full reload is fine (simple blogs) -->`}>
+    <div class="space-y-3">
+      <div class="flex items-start gap-2">
+        <span class="text-green-600 font-bold text-sm mt-0.5">Use when:</span>
+        <p class="text-sm text-neutral-600">Multi-page Astro sites where smooth navigation improves UX. Especially good with persistent sidebars or shared headers.</p>
+      </div>
+      <div class="flex items-start gap-2">
+        <span class="text-red-600 font-bold text-sm mt-0.5">Skip when:</span>
+        <p class="text-sm text-neutral-600">Simple sites with few pages, or when you're already using a client-side framework for routing.</p>
+      </div>
+    </div>
+  </Demo>
+
+</ComponentLayout>

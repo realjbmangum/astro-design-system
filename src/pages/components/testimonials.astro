@@ -1,0 +1,142 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+---
+
+<ComponentLayout title="Testimonials" description="Quote cards, avatar grids, featured testimonials, and social proof sections.">
+
+  <Demo title="Simple Quote Card" code={`<div class="rounded-xl border border-neutral-200 bg-white p-6">
+  <div class="flex gap-1 text-yellow-400 mb-4">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+  </div>
+  <p class="text-neutral-700">"This product completely transformed our workflow. We shipped 3x faster within the first month."</p>
+  <div class="mt-4 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-full bg-primary-200"></div>
+    <div>
+      <div class="text-sm font-medium text-neutral-900">Sarah Chen</div>
+      <div class="text-xs text-neutral-500">CTO, TechCorp</div>
+    </div>
+  </div>
+</div>`}>
+    <div class="max-w-md">
+      <div class="rounded-xl border border-neutral-200 bg-white p-6">
+        <div class="flex gap-1 text-yellow-400 mb-4">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+        </div>
+        <p class="text-neutral-700">"This product completely transformed our workflow. We shipped 3x faster within the first month."</p>
+        <div class="mt-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-primary-200"></div>
+          <div>
+            <div class="text-sm font-medium text-neutral-900">Sarah Chen</div>
+            <div class="text-xs text-neutral-500">CTO, TechCorp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Demo>
+
+  <Demo title="Testimonial Grid" code={`<div class="grid md:grid-cols-3 gap-6">
+  <div class="rounded-xl border border-neutral-200 bg-white p-6">
+    <p class="text-sm text-neutral-700">"Incredibly easy to set up. Had our directory live in under an hour."</p>
+    <div class="mt-4 flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-primary-200"></div>
+      <div class="text-sm font-medium text-neutral-900">Mike R.</div>
+    </div>
+  </div>
+  <div class="rounded-xl border border-neutral-200 bg-white p-6">
+    <p class="text-sm text-neutral-700">"The best investment we've made for our online presence this year."</p>
+    <div class="mt-4 flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-green-200"></div>
+      <div class="text-sm font-medium text-neutral-900">Lisa T.</div>
+    </div>
+  </div>
+  <div class="rounded-xl border border-neutral-200 bg-white p-6">
+    <p class="text-sm text-neutral-700">"Support team is amazing. They helped us migrate in a single afternoon."</p>
+    <div class="mt-4 flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-purple-200"></div>
+      <div class="text-sm font-medium text-neutral-900">James K.</div>
+    </div>
+  </div>
+</div>`}>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-xl border border-neutral-200 bg-white p-6">
+        <p class="text-sm text-neutral-700">"Incredibly easy to set up. Had our directory live in under an hour."</p>
+        <div class="mt-4 flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-primary-200"></div>
+          <div class="text-sm font-medium text-neutral-900">Mike R.</div>
+        </div>
+      </div>
+      <div class="rounded-xl border border-neutral-200 bg-white p-6">
+        <p class="text-sm text-neutral-700">"The best investment we've made for our online presence this year."</p>
+        <div class="mt-4 flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-green-200"></div>
+          <div class="text-sm font-medium text-neutral-900">Lisa T.</div>
+        </div>
+      </div>
+      <div class="rounded-xl border border-neutral-200 bg-white p-6">
+        <p class="text-sm text-neutral-700">"Support team is amazing. They helped us migrate in a single afternoon."</p>
+        <div class="mt-4 flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-purple-200"></div>
+          <div class="text-sm font-medium text-neutral-900">James K.</div>
+        </div>
+      </div>
+    </div>
+  </Demo>
+
+  <Demo title="Featured Testimonial" code={`<div class="rounded-xl bg-primary-50 border border-primary-100 p-8 md:p-12">
+  <svg class="w-10 h-10 text-primary-300 mb-4" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151C7.563 6.068 6 8.789 6 11h4v10H0z" />
+  </svg>
+  <blockquote class="text-xl md:text-2xl font-medium text-neutral-900 leading-relaxed">
+    "We switched from a custom solution and cut our development time in half. The component library is exactly what we needed."
+  </blockquote>
+  <div class="mt-6 flex items-center gap-4">
+    <div class="w-12 h-12 rounded-full bg-primary-200"></div>
+    <div>
+      <div class="font-semibold text-neutral-900">Amanda Rodriguez</div>
+      <div class="text-sm text-neutral-500">VP of Engineering, DataFlow</div>
+    </div>
+  </div>
+</div>`}>
+    <div class="rounded-xl bg-primary-50 border border-primary-100 p-8 md:p-12">
+      <svg class="w-10 h-10 text-primary-300 mb-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151C7.563 6.068 6 8.789 6 11h4v10H0z" /></svg>
+      <blockquote class="text-xl md:text-2xl font-medium text-neutral-900 leading-relaxed">"We switched from a custom solution and cut our development time in half. The component library is exactly what we needed."</blockquote>
+      <div class="mt-6 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-primary-200"></div>
+        <div>
+          <div class="font-semibold text-neutral-900">Amanda Rodriguez</div>
+          <div class="text-sm text-neutral-500">VP of Engineering, DataFlow</div>
+        </div>
+      </div>
+    </div>
+  </Demo>
+
+  <Demo title="Minimal Testimonial Strip" code={`<div class="text-center py-12">
+  <p class="text-lg text-neutral-700 max-w-2xl mx-auto italic">
+    "Simple, fast, and exactly what our team needed. No bloat, no complexity."
+  </p>
+  <div class="mt-4">
+    <span class="text-sm font-medium text-neutral-900">David Park</span>
+    <span class="text-sm text-neutral-400 mx-2">|</span>
+    <span class="text-sm text-neutral-500">Founder, ShipFast</span>
+  </div>
+</div>`}>
+    <div class="text-center py-12">
+      <p class="text-lg text-neutral-700 max-w-2xl mx-auto italic">"Simple, fast, and exactly what our team needed. No bloat, no complexity."</p>
+      <div class="mt-4">
+        <span class="text-sm font-medium text-neutral-900">David Park</span>
+        <span class="text-sm text-neutral-400 mx-2">|</span>
+        <span class="text-sm text-neutral-500">Founder, ShipFast</span>
+      </div>
+    </div>
+  </Demo>
+
+</ComponentLayout>

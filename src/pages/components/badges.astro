@@ -1,0 +1,130 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+---
+
+<ComponentLayout title="Badges" description="Status indicators, labels, tags, and notification badges.">
+
+  <Demo title="Status Badges" code={`<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+  Active
+</span>
+
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+  Pending
+</span>
+
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+  Inactive
+</span>
+
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-800">
+  Draft
+</span>`}>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Active</span>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">Pending</span>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Inactive</span>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-800">Draft</span>
+    </div>
+  </Demo>
+
+  <Demo title="Primary Badges" code={`<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800">
+  Featured
+</span>
+
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-600 text-white">
+  New
+</span>
+
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border border-primary-300 text-primary-700">
+  Beta
+</span>`}>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800">Featured</span>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-600 text-white">New</span>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border border-primary-300 text-primary-700">Beta</span>
+    </div>
+  </Demo>
+
+  <Demo title="Badge with Dot" code={`<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+  <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+  Online
+</span>
+
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+  <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+  Offline
+</span>
+
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+  <span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
+  Away
+</span>`}>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+        <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+        Online
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+        Offline
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+        <span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
+        Away
+      </span>
+    </div>
+  </Demo>
+
+  <Demo title="Tag Group" code={`<div class="flex flex-wrap gap-2">
+  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm bg-neutral-100 text-neutral-700 hover:bg-neutral-200 cursor-pointer transition-colors">
+    React
+  </span>
+  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm bg-primary-50 text-primary-700 border border-primary-200">
+    Astro
+  </span>
+  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm bg-neutral-100 text-neutral-700 hover:bg-neutral-200 cursor-pointer transition-colors">
+    Tailwind
+  </span>
+  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm bg-neutral-100 text-neutral-700 hover:bg-neutral-200 cursor-pointer transition-colors">
+    TypeScript
+  </span>
+</div>`}>
+    <div class="flex flex-wrap gap-2">
+      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm bg-neutral-100 text-neutral-700 hover:bg-neutral-200 cursor-pointer transition-colors">React</span>
+      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm bg-primary-50 text-primary-700 border border-primary-200">Astro</span>
+      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm bg-neutral-100 text-neutral-700 hover:bg-neutral-200 cursor-pointer transition-colors">Tailwind</span>
+      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm bg-neutral-100 text-neutral-700 hover:bg-neutral-200 cursor-pointer transition-colors">TypeScript</span>
+    </div>
+  </Demo>
+
+  <Demo title="Notification Badge" code={`<!-- Icon with notification count -->
+<button class="relative p-2 text-neutral-600 hover:bg-neutral-100 rounded-lg transition-colors">
+  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+  </svg>
+  <span class="absolute -top-0.5 -right-0.5 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center">3</span>
+</button>
+
+<!-- Avatar with status dot -->
+<div class="relative inline-block">
+  <div class="w-10 h-10 rounded-full bg-primary-200"></div>
+  <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+</div>`}>
+    <div class="flex items-center gap-6">
+      <button class="relative p-2 text-neutral-600 hover:bg-neutral-100 rounded-lg transition-colors">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+        <span class="absolute -top-0.5 -right-0.5 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center">3</span>
+      </button>
+      <div class="relative inline-block">
+        <div class="w-10 h-10 rounded-full bg-primary-200"></div>
+        <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+      </div>
+      <div class="relative inline-block">
+        <div class="w-10 h-10 rounded-full bg-primary-300"></div>
+        <span class="absolute bottom-0 right-0 w-3 h-3 bg-red-500 border-2 border-white rounded-full"></span>
+      </div>
+    </div>
+  </Demo>
+
+</ComponentLayout>

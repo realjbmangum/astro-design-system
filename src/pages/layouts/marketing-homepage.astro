@@ -1,0 +1,174 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+
+const codeStructure = `<!-- Marketing Homepage Structure -->
+<body>
+  <nav>Logo | Links | CTA Button</nav>
+
+  <section class="hero">
+    <h1>Main Headline</h1>
+    <p>Supporting subtext</p>
+    <button>Primary CTA</button>
+  </section>
+
+  <section class="logos">
+    Trusted by: Logo Logo Logo Logo
+  </section>
+
+  <section class="features">
+    <h2>Features</h2>
+    <div class="grid grid-cols-3">
+      Feature Card x 3-6
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h2>What People Say</h2>
+    Testimonial Card x 3
+  </section>
+
+  <section class="pricing">
+    <h2>Pricing</h2>
+    <div class="grid grid-cols-3">
+      Pricing Card x 2-3
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to Get Started?</h2>
+    <button>Sign Up Free</button>
+  </section>
+
+  <footer>Links | Social | Copyright</footer>
+</body>`;
+
+const codeImplementation = `---
+// src/pages/index.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Product Name">
+  <!-- Navigation -->
+  <nav class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto">
+    <a href="/" class="text-xl font-bold">Logo</a>
+    <div class="flex items-center gap-6">
+      <a href="#features" class="text-sm text-neutral-600 hover:text-neutral-900">Features</a>
+      <a href="#pricing" class="text-sm text-neutral-600 hover:text-neutral-900">Pricing</a>
+      <a href="/signup" class="px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-700">
+        Get Started
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="max-w-4xl mx-auto px-6 py-20 text-center">
+    <h1 class="text-5xl font-bold text-neutral-900 mb-4">
+      Main Headline Here
+    </h1>
+    <p class="text-xl text-neutral-500 mb-8 max-w-2xl mx-auto">
+      Supporting subtext that explains the value.
+    </p>
+    <a href="/signup" class="px-6 py-3 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700">
+      Get Started Free
+    </a>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="max-w-6xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-12">Features</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Feature cards here -->
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="max-w-5xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-center mb-12">Pricing</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Pricing cards here -->
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="max-w-4xl mx-auto px-6 py-20 text-center">
+    <h2 class="text-3xl font-bold mb-4">Ready to Get Started?</h2>
+    <a href="/signup" class="px-6 py-3 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700">
+      Sign Up Free
+    </a>
+  </section>
+</BaseLayout>`;
+---
+
+<ComponentLayout title="Marketing Homepage" description="The standard SaaS/product homepage layout. Hero with CTA, feature grid, social proof, pricing, and footer.">
+
+  <Demo title="Layout Preview" code={codeStructure}>
+    <!-- Visual mockup -->
+    <div class="space-y-2 text-xs font-medium text-white">
+      <!-- Nav -->
+      <div class="flex items-center justify-between px-4 py-2 rounded-md bg-neutral-800">
+        <span>Logo</span>
+        <div class="flex gap-3 items-center">
+          <span class="text-neutral-400">Features</span>
+          <span class="text-neutral-400">Pricing</span>
+          <span class="px-2 py-0.5 rounded bg-primary-600">Get Started</span>
+        </div>
+      </div>
+      <!-- Hero -->
+      <div class="px-6 py-10 rounded-md bg-gradient-to-br from-primary-600 to-primary-800 text-center">
+        <div class="text-lg font-bold mb-1">Main Headline Here</div>
+        <div class="text-primary-200 text-xs mb-3">Supporting subtext that explains the value proposition</div>
+        <div class="inline-block px-3 py-1 rounded bg-white text-primary-700 text-xs font-semibold">Primary CTA</div>
+      </div>
+      <!-- Logo bar -->
+      <div class="flex items-center justify-center gap-6 px-4 py-3 rounded-md bg-neutral-100">
+        <span class="text-neutral-400">Logo</span>
+        <span class="text-neutral-400">Logo</span>
+        <span class="text-neutral-400">Logo</span>
+        <span class="text-neutral-400">Logo</span>
+      </div>
+      <!-- Features grid -->
+      <div class="p-4 rounded-md bg-neutral-50">
+        <div class="text-neutral-700 text-center mb-2 font-semibold">Features</div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="p-3 rounded bg-white border border-neutral-200 text-center text-neutral-500">Feature 1</div>
+          <div class="p-3 rounded bg-white border border-neutral-200 text-center text-neutral-500">Feature 2</div>
+          <div class="p-3 rounded bg-white border border-neutral-200 text-center text-neutral-500">Feature 3</div>
+        </div>
+      </div>
+      <!-- Testimonials -->
+      <div class="p-4 rounded-md bg-primary-50">
+        <div class="text-primary-800 text-center mb-2 font-semibold">Testimonials</div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="p-2 rounded bg-white border border-primary-200 text-center text-primary-400">"Quote"</div>
+          <div class="p-2 rounded bg-white border border-primary-200 text-center text-primary-400">"Quote"</div>
+          <div class="p-2 rounded bg-white border border-primary-200 text-center text-primary-400">"Quote"</div>
+        </div>
+      </div>
+      <!-- Pricing -->
+      <div class="p-4 rounded-md bg-neutral-50">
+        <div class="text-neutral-700 text-center mb-2 font-semibold">Pricing</div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="p-3 rounded bg-white border border-neutral-200 text-center text-neutral-500">Free</div>
+          <div class="p-3 rounded bg-primary-600 text-white text-center ring-2 ring-primary-400">Pro</div>
+          <div class="p-3 rounded bg-white border border-neutral-200 text-center text-neutral-500">Enterprise</div>
+        </div>
+      </div>
+      <!-- CTA -->
+      <div class="px-6 py-6 rounded-md bg-gradient-to-r from-primary-700 to-primary-600 text-center">
+        <div class="font-semibold mb-1">Ready to Get Started?</div>
+        <div class="inline-block px-3 py-1 rounded bg-white text-primary-700 text-xs font-semibold">Sign Up Free</div>
+      </div>
+      <!-- Footer -->
+      <div class="flex items-center justify-between px-4 py-2 rounded-md bg-neutral-900">
+        <span class="text-neutral-400">Links</span>
+        <span class="text-neutral-500">2026 Company</span>
+      </div>
+    </div>
+  </Demo>
+
+  <Demo title="Astro Implementation" code={codeImplementation}>
+    <p class="text-sm text-neutral-600">A single-page marketing site. Each section is a landmark with <code>max-w-*</code> constraints and consistent padding. The hero is visually larger, the CTA repeats at the bottom.</p>
+  </Demo>
+
+</ComponentLayout>

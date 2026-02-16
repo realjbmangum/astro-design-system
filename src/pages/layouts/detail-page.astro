@@ -1,0 +1,175 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+
+const codeStructure = `<!-- Detail Page Structure -->
+<body>
+  <nav>Logo | Links</nav>
+
+  <nav class="breadcrumbs">
+    Home > Category > Item Name
+  </nav>
+
+  <div class="grid grid-cols-[1fr_300px]">
+    <main>
+      <img class="hero-image" />
+      <h1>Item Name</h1>
+      <div class="description">Long text content...</div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="meta-card">
+        Address, Hours, Phone, Website
+      </div>
+      <div class="map">
+        Embedded Map
+      </div>
+      <div class="related">
+        Related items
+      </div>
+    </aside>
+  </div>
+</body>`;
+
+const codeImplementation = `---
+// src/pages/stores/[slug].astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const db = Astro.locals.runtime.env.DB;
+  const { results } = await db.prepare('SELECT * FROM stores').all();
+  return results.map((store) => ({
+    params: { slug: store.slug },
+    props: { store },
+  }));
+}
+
+const { store } = Astro.props;
+---
+
+<BaseLayout title={store.name}>
+  <!-- Breadcrumbs -->
+  <nav class="max-w-6xl mx-auto px-6 py-3">
+    <ol class="flex items-center gap-2 text-sm text-neutral-500">
+      <li><a href="/" class="hover:text-primary-600">Home</a></li>
+      <li>/</li>
+      <li><a href={"/" + store.state_slug} class="hover:text-primary-600">{store.state}</a></li>
+      <li>/</li>
+      <li class="text-neutral-900 font-medium">{store.name}</li>
+    </ol>
+  </nav>
+
+  <div class="max-w-6xl mx-auto px-6 pb-12">
+    <div class="grid lg:grid-cols-[1fr_320px] gap-8">
+      <!-- Main Content -->
+      <main>
+        <img src={store.image} alt={store.name}
+             class="w-full h-64 object-cover rounded-xl mb-6" />
+        <h1 class="text-3xl font-bold mb-2">{store.name}</h1>
+        <p class="text-neutral-500 mb-6">{store.city}, {store.state}</p>
+        <div class="prose max-w-none">
+          {store.description}
+        </div>
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="space-y-6">
+        <div class="p-6 rounded-xl border border-neutral-200">
+          <h3 class="font-semibold mb-3">Details</h3>
+          <dl class="space-y-2 text-sm">
+            <div>
+              <dt class="text-neutral-500">Address</dt>
+              <dd>{store.address}</dd>
+            </div>
+            <div>
+              <dt class="text-neutral-500">Hours</dt>
+              <dd>{store.hours}</dd>
+            </div>
+            <div>
+              <dt class="text-neutral-500">Phone</dt>
+              <dd><a href={"tel:" + store.phone}>{store.phone}</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        {store.lat && store.lng && (
+          <div class="h-48 rounded-xl overflow-hidden">
+            <!-- Mapbox or static map -->
+          </div>
+        )}
+      </aside>
+    </div>
+  </div>
+</BaseLayout>`;
+---
+
+<ComponentLayout title="Detail Page" description="The standard show/detail page for directory items, products, or profiles. Breadcrumbs, hero image, main content area, and sidebar with metadata.">
+
+  <Demo title="Layout Preview" code={codeStructure}>
+    <!-- Visual mockup -->
+    <div class="space-y-2 text-xs font-medium">
+      <!-- Nav -->
+      <div class="flex items-center justify-between px-4 py-2 rounded-md bg-neutral-800 text-white">
+        <span>Logo</span>
+        <div class="flex gap-3"><span class="text-neutral-400">Browse</span><span class="text-neutral-400">About</span></div>
+      </div>
+      <!-- Breadcrumbs -->
+      <div class="px-4 py-1.5 rounded-md bg-neutral-50 text-neutral-400 flex items-center gap-1">
+        <span class="text-primary-600">Home</span>
+        <span>/</span>
+        <span class="text-primary-600">South Carolina</span>
+        <span>/</span>
+        <span class="text-neutral-700">Store Name</span>
+      </div>
+      <!-- Main content + sidebar -->
+      <div class="grid grid-cols-[1fr_120px] gap-2">
+        <!-- Main content -->
+        <div class="space-y-2">
+          <!-- Hero image -->
+          <div class="h-28 rounded-md bg-gradient-to-br from-primary-200 to-primary-400 flex items-center justify-center text-primary-800">
+            Hero Image
+          </div>
+          <!-- Title -->
+          <div class="px-2">
+            <div class="text-sm font-bold text-neutral-800">Store Name</div>
+            <div class="text-[10px] text-neutral-500">Charleston, SC</div>
+          </div>
+          <!-- Description -->
+          <div class="px-2 space-y-1">
+            <div class="h-2 rounded bg-neutral-200 w-full"></div>
+            <div class="h-2 rounded bg-neutral-200 w-11/12"></div>
+            <div class="h-2 rounded bg-neutral-200 w-10/12"></div>
+            <div class="h-2 rounded bg-neutral-200 w-full"></div>
+            <div class="h-2 rounded bg-neutral-200 w-9/12"></div>
+          </div>
+        </div>
+        <!-- Sidebar -->
+        <div class="space-y-2">
+          <div class="p-2 rounded-md border border-neutral-200 bg-white">
+            <div class="text-[10px] font-semibold text-neutral-700 mb-1">Details</div>
+            <div class="space-y-0.5 text-[9px] text-neutral-500">
+              <div>123 Main St</div>
+              <div>Mon-Sat 10-7</div>
+              <div>(843) 555-0123</div>
+            </div>
+          </div>
+          <div class="h-16 rounded-md bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center text-green-700 text-[10px]">
+            Map
+          </div>
+          <div class="p-2 rounded-md border border-neutral-200 bg-white">
+            <div class="text-[10px] font-semibold text-neutral-700 mb-1">Nearby</div>
+            <div class="space-y-0.5 text-[9px] text-primary-600">
+              <div>Related Store 1</div>
+              <div>Related Store 2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Demo>
+
+  <Demo title="Astro Implementation" code={codeImplementation}>
+    <p class="text-sm text-neutral-600">Two-column layout with <code>lg:grid-cols-[1fr_320px]</code>. The sidebar collapses below the main content on mobile. Breadcrumbs provide navigation context and SEO benefit.</p>
+  </Demo>
+
+</ComponentLayout>

@@ -1,0 +1,177 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+
+const codeStructure = `<!-- Landing Page Structure -->
+<!-- KEY: Minimal navigation, single CTA repeated -->
+<body>
+  <nav>Logo only (no links - reduce exit points)</nav>
+
+  <section class="hero">
+    <h1>Bold Value Proposition</h1>
+    <p>Supporting proof/urgency</p>
+    <button>Primary CTA</button>
+  </section>
+
+  <section class="benefits">
+    Benefit 1 | Benefit 2 | Benefit 3
+  </section>
+
+  <section class="social-proof">
+    Testimonials or stats
+  </section>
+
+  <section class="final-cta">
+    <h2>Repeat the ask</h2>
+    <button>Same CTA</button>
+  </section>
+</body>`;
+
+const codeImplementation = `---
+// src/pages/start.astro (or any focused landing page)
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product Name - Start Free</title>
+</head>
+<body>
+  <!-- Minimal nav - logo only, no exit links -->
+  <nav class="px-6 py-4">
+    <a href="/" class="text-xl font-bold">Logo</a>
+  </nav>
+
+  <!-- Hero with single CTA -->
+  <section class="max-w-3xl mx-auto px-6 py-20 text-center">
+    <h1 class="text-5xl font-bold text-neutral-900 mb-4">
+      Stop Wasting Time on X
+    </h1>
+    <p class="text-xl text-neutral-500 mb-2">
+      Join 2,500+ people who already switched.
+    </p>
+    <p class="text-sm text-neutral-400 mb-8">
+      No credit card required.
+    </p>
+    <a href="/signup"
+       class="px-8 py-4 bg-primary-600 text-white text-lg font-semibold rounded-xl hover:bg-primary-700 transition-colors">
+      Start Free Trial
+    </a>
+  </section>
+
+  <!-- Benefits -->
+  <section class="max-w-4xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-3 gap-8 text-center">
+      <div>
+        <div class="text-3xl mb-2">Lightning icon</div>
+        <h3 class="font-semibold mb-1">Lightning Fast</h3>
+        <p class="text-sm text-neutral-500">Explanation of benefit.</p>
+      </div>
+      <!-- Repeat for each benefit -->
+    </div>
+  </section>
+
+  <!-- Social Proof -->
+  <section class="bg-primary-50 px-6 py-16">
+    <div class="max-w-4xl mx-auto">
+      <div class="grid grid-cols-3 gap-8 text-center mb-8">
+        <div>
+          <div class="text-3xl font-bold text-primary-700">2,500+</div>
+          <div class="text-sm text-primary-500">Happy users</div>
+        </div>
+        <!-- More stats -->
+      </div>
+      <blockquote class="text-center text-lg italic text-primary-700">
+        "Best tool I've ever used"
+        <cite class="block text-sm text-primary-500 mt-1">- Customer Name</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Final CTA (same action, different framing) -->
+  <section class="max-w-3xl mx-auto px-6 py-20 text-center">
+    <h2 class="text-3xl font-bold mb-4">Ready to Get Started?</h2>
+    <p class="text-neutral-500 mb-8">Free forever. No credit card.</p>
+    <a href="/signup"
+       class="px-8 py-4 bg-primary-600 text-white text-lg font-semibold rounded-xl hover:bg-primary-700">
+      Start Free Trial
+    </a>
+  </section>
+</body>
+</html>`;
+---
+
+<ComponentLayout title="Landing Page" description="Focused conversion page with a single goal. Hero with bold CTA, benefits, social proof, and one repeated call-to-action. No navigation distractions.">
+
+  <Demo title="Layout Preview" code={codeStructure}>
+    <!-- Visual mockup -->
+    <div class="space-y-2 text-xs font-medium text-white">
+      <!-- Minimal nav -->
+      <div class="flex items-center px-4 py-2 rounded-md bg-neutral-900">
+        <span class="font-bold">Logo</span>
+      </div>
+      <!-- Hero -->
+      <div class="px-6 py-12 rounded-md bg-gradient-to-br from-primary-700 via-primary-600 to-primary-500 text-center">
+        <div class="text-lg font-bold mb-1">Stop Wasting Time on X</div>
+        <div class="text-primary-200 text-xs mb-1">Join 2,500+ people who already switched</div>
+        <div class="text-[10px] text-primary-300 mb-3">No credit card required</div>
+        <div class="inline-block px-4 py-1.5 rounded-lg bg-white text-primary-700 text-xs font-bold">Start Free Trial</div>
+      </div>
+      <!-- Benefits -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="p-3 rounded-md bg-neutral-50 border border-neutral-200 text-center">
+          <div class="text-[10px] font-semibold text-neutral-700">Benefit One</div>
+          <div class="text-[9px] text-neutral-400">Short explanation</div>
+        </div>
+        <div class="p-3 rounded-md bg-neutral-50 border border-neutral-200 text-center">
+          <div class="text-[10px] font-semibold text-neutral-700">Benefit Two</div>
+          <div class="text-[9px] text-neutral-400">Short explanation</div>
+        </div>
+        <div class="p-3 rounded-md bg-neutral-50 border border-neutral-200 text-center">
+          <div class="text-[10px] font-semibold text-neutral-700">Benefit Three</div>
+          <div class="text-[9px] text-neutral-400">Short explanation</div>
+        </div>
+      </div>
+      <!-- Social proof -->
+      <div class="p-4 rounded-md bg-primary-50 text-center">
+        <div class="flex justify-center gap-4 mb-2">
+          <div class="text-center">
+            <div class="text-sm font-bold text-primary-700">2,500+</div>
+            <div class="text-[9px] text-primary-500">Users</div>
+          </div>
+          <div class="text-center">
+            <div class="text-sm font-bold text-primary-700">4.9/5</div>
+            <div class="text-[9px] text-primary-500">Rating</div>
+          </div>
+          <div class="text-center">
+            <div class="text-sm font-bold text-primary-700">99%</div>
+            <div class="text-[9px] text-primary-500">Uptime</div>
+          </div>
+        </div>
+        <div class="text-[10px] text-primary-600 italic">"Best tool I've ever used" - Real Customer</div>
+      </div>
+      <!-- Final CTA -->
+      <div class="px-6 py-8 rounded-md bg-gradient-to-r from-neutral-900 to-neutral-800 text-center">
+        <div class="font-semibold mb-1">Ready to Get Started?</div>
+        <div class="text-[10px] text-neutral-400 mb-2">Free forever. No credit card.</div>
+        <div class="inline-block px-4 py-1.5 rounded-lg bg-primary-600 text-white text-xs font-bold">Start Free Trial</div>
+      </div>
+    </div>
+  </Demo>
+
+  <Demo title="Astro Implementation" code={codeImplementation}>
+    <div class="space-y-3">
+      <p class="text-sm text-neutral-600">Key differences from a marketing homepage:</p>
+      <ul class="text-sm text-neutral-600 space-y-1 list-disc list-inside">
+        <li><strong>No navigation links</strong> -- reduce exit points</li>
+        <li><strong>Single CTA repeated</strong> -- same button appears 2-3 times</li>
+        <li><strong>Social proof adjacent to CTA</strong> -- reduce friction at decision point</li>
+        <li><strong>No pricing section</strong> -- drive to signup first, sell later</li>
+      </ul>
+    </div>
+  </Demo>
+
+</ComponentLayout>

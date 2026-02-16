@@ -1,0 +1,15 @@
+---
+import CopyButton from './islands/CopyButton.tsx';
+
+interface Props {
+  code: string;
+  lang?: string;
+}
+
+const { code, lang = 'html' } = Astro.props;
+---
+
+<div class="relative group">
+  <CopyButton code={code} client:idle />
+  <pre><code set:text={code} /></pre>
+</div>

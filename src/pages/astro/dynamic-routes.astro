@@ -1,0 +1,172 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+---
+
+<ComponentLayout title="Dynamic Routes" description="Generate pages from data using [slug] and [...rest] patterns. Essential for directory sites, blogs, and any data-driven pages.">
+
+  <Demo title="Basic [slug] Route" code={`---
+// src/pages/blog/[slug].astro
+// Generates: /blog/first-post, /blog/second-post, etc.
+
+export async function getStaticPaths() {
+  const posts = [
+    { slug: 'first-post', title: 'First Post' },
+    { slug: 'second-post', title: 'Second Post' },
+  ];
+
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { title: post.title },
+  }));
+}
+
+const { slug } = Astro.params;
+const { title } = Astro.props;
+---
+
+<h1>{title}</h1>
+<p>Slug: {slug}</p>`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Name the file with brackets — <code>[slug].astro</code>. Export <code>getStaticPaths()</code> to tell Astro which pages to generate. Each object needs <code>params</code> (URL segments) and optional <code>props</code> (page data).</p>
+    </div>
+  </Demo>
+
+  <Demo title="Data from Database or API" code={`---
+// src/pages/stores/[slug].astro
+// Common pattern for directory sites
+
+export async function getStaticPaths() {
+  // Fetch from D1 database
+  const db = Astro.locals.runtime.env.DB;
+  const { results } = await db
+    .prepare('SELECT slug, name, city, state FROM stores')
+    .all();
+
+  return results.map((store) => ({
+    params: { slug: store.slug },
+    props: { store },
+  }));
+}
+
+const { store } = Astro.props;
+---
+
+<h1>{store.name}</h1>
+<p>{store.city}, {store.state}</p>`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">In practice, you'll usually fetch data from a database or API in <code>getStaticPaths()</code>. This generates one page per database row at build time.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Multiple Parameters" code={`---
+// src/pages/[state]/[city].astro
+// Generates: /south-carolina/charleston, /north-carolina/charlotte, etc.
+
+export async function getStaticPaths() {
+  const locations = [
+    { state: 'south-carolina', city: 'charleston' },
+    { state: 'south-carolina', city: 'columbia' },
+    { state: 'north-carolina', city: 'charlotte' },
+  ];
+
+  return locations.map((loc) => ({
+    params: { state: loc.state, city: loc.city },
+    props: { location: loc },
+  }));
+}
+
+const { state, city } = Astro.params;
+---
+
+<h1>{city}, {state}</h1>`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Use multiple bracket segments for nested routes. Each bracket maps to a key in the <code>params</code> object.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Rest Parameters [...slug]" code={`---
+// src/pages/docs/[...slug].astro
+// Catches ALL paths under /docs/:
+//   /docs           → slug = undefined
+//   /docs/intro     → slug = 'intro'
+//   /docs/api/auth  → slug = 'api/auth'
+
+export async function getStaticPaths() {
+  const pages = [
+    { slug: undefined, title: 'Docs Home' },
+    { slug: 'intro', title: 'Introduction' },
+    { slug: 'api/auth', title: 'Auth API' },
+    { slug: 'api/users', title: 'Users API' },
+  ];
+
+  return pages.map((page) => ({
+    params: { slug: page.slug },
+    props: { title: page.title },
+  }));
+}
+
+const { title } = Astro.props;
+---
+
+<h1>{title}</h1>`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Rest parameters (<code>[...slug]</code>) catch multiple path segments. The value includes slashes — <code>"api/auth"</code> not <code>["api", "auth"]</code>. Set to <code>undefined</code> to match the base path.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Pagination" code={`---
+// src/pages/blog/[page].astro
+// Generates: /blog/1, /blog/2, etc.
+
+export async function getStaticPaths({ paginate }) {
+  const allPosts = await getCollection('blog');
+  const sorted = allPosts.sort((a, b) =>
+    b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+  );
+
+  // 10 posts per page
+  return paginate(sorted, { pageSize: 10 });
+}
+
+const { page } = Astro.props;
+// page.data = posts for this page
+// page.currentPage = 1, 2, 3...
+// page.lastPage = total pages
+// page.url.prev / page.url.next
+---
+
+{page.data.map((post) => (
+  <article>
+    <h2>{post.data.title}</h2>
+  </article>
+))}
+
+{page.url.prev && <a href={page.url.prev}>Previous</a>}
+{page.url.next && <a href={page.url.next}>Next</a>}`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Astro's built-in <code>paginate()</code> helper generates numbered pages automatically. Use the <code>page</code> prop for pagination data and navigation URLs.</p>
+    </div>
+  </Demo>
+
+  <Demo title="When to Use Dynamic Routes" code={`<!-- GOOD: Blog posts, directory listings, product pages -->
+<!-- Any content that follows a consistent template -->
+
+<!-- GOOD: State/city pages for programmatic SEO -->
+<!-- Generate hundreds of pages from a database -->
+
+<!-- SKIP: One-off pages (about, contact, pricing) -->
+<!-- Just use regular .astro files for these -->`}>
+    <div class="space-y-3">
+      <div class="flex items-start gap-2">
+        <span class="text-green-600 font-bold text-sm mt-0.5">Use when:</span>
+        <p class="text-sm text-neutral-600">Multiple pages share the same template but different data. Blogs, directories, product catalogs, location pages.</p>
+      </div>
+      <div class="flex items-start gap-2">
+        <span class="text-red-600 font-bold text-sm mt-0.5">Skip when:</span>
+        <p class="text-sm text-neutral-600">Each page has a unique layout. Just create regular <code>.astro</code> files.</p>
+      </div>
+    </div>
+  </Demo>
+
+</ComponentLayout>

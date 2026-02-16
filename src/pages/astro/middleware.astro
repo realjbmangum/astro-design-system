@@ -1,0 +1,154 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+---
+
+<ComponentLayout title="Middleware" description="Run code before every request. Use for authentication, redirects, headers, and request logging. Requires SSR or hybrid mode.">
+
+  <Demo title="Basic Middleware" code={`// src/middleware.ts
+import { defineMiddleware } from 'astro:middleware';
+
+export const onRequest = defineMiddleware(async (context, next) => {
+  // Runs before every page render
+  console.log(\`Request: \${context.url.pathname}\`);
+
+  // Call next() to continue to the page
+  const response = await next();
+
+  // Modify response headers
+  response.headers.set('X-Custom-Header', 'hello');
+
+  return response;
+});`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Create <code>src/middleware.ts</code> and export <code>onRequest</code>. It runs before every page and API route. Call <code>next()</code> to continue, or return a <code>Response</code> to short-circuit.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Authentication Guard" code={`// src/middleware.ts
+import { defineMiddleware } from 'astro:middleware';
+
+const PROTECTED_ROUTES = ['/dashboard', '/admin', '/api/admin'];
+
+export const onRequest = defineMiddleware(async (context, next) => {
+  const isProtected = PROTECTED_ROUTES.some(
+    (route) => context.url.pathname.startsWith(route)
+  );
+
+  if (isProtected) {
+    const token = context.cookies.get('session')?.value;
+
+    if (!token) {
+      return context.redirect('/login');
+    }
+
+    // Validate token and attach user to locals
+    try {
+      const user = await validateToken(token);
+      context.locals.user = user;
+    } catch {
+      context.cookies.delete('session');
+      return context.redirect('/login');
+    }
+  }
+
+  return next();
+});`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Check auth tokens before protected pages render. Redirect to login if unauthenticated. Attach user data to <code>context.locals</code> for pages to access.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Redirects" code={`// src/middleware.ts
+import { defineMiddleware } from 'astro:middleware';
+
+const REDIRECTS = {
+  '/old-page': '/new-page',
+  '/blog/old-slug': '/blog/new-slug',
+};
+
+export const onRequest = defineMiddleware(async (context, next) => {
+  const redirect = REDIRECTS[context.url.pathname];
+
+  if (redirect) {
+    return context.redirect(redirect, 301);
+  }
+
+  return next();
+});`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Handle 301/302 redirects in middleware instead of configuring them elsewhere. Good for SEO when you change URL structures.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Chaining Multiple Middlewares" code={`// src/middleware.ts
+import { sequence } from 'astro:middleware';
+
+const logger = defineMiddleware(async (context, next) => {
+  const start = Date.now();
+  const response = await next();
+  console.log(\`\${context.url.pathname} — \${Date.now() - start}ms\`);
+  return response;
+});
+
+const auth = defineMiddleware(async (context, next) => {
+  // Auth logic here...
+  return next();
+});
+
+const headers = defineMiddleware(async (context, next) => {
+  const response = await next();
+  response.headers.set('X-Robots-Tag', 'noindex');
+  return response;
+});
+
+// Runs in order: logger → auth → headers
+export const onRequest = sequence(logger, auth, headers);`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600">Use <code>sequence()</code> to compose multiple middlewares. They execute in order — each calls <code>next()</code> to pass to the next one.</p>
+    </div>
+  </Demo>
+
+  <Demo title="Using context.locals" code={`// src/middleware.ts — set locals
+context.locals.user = { name: 'Brian', role: 'admin' };
+
+// src/pages/dashboard.astro — read locals
+---
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/login');
+---
+
+<h1>Welcome, {user.name}</h1>
+
+// src/env.d.ts — type the locals
+declare namespace App {
+  interface Locals {
+    user?: { name: string; role: string };
+  }
+}`}>
+    <div class="space-y-2">
+      <p class="text-sm text-neutral-600"><code>context.locals</code> is a per-request data store. Set values in middleware, read them in pages and API routes. Type them in <code>env.d.ts</code> for autocompletion.</p>
+    </div>
+  </Demo>
+
+  <Demo title="When to Use Middleware" code={`<!-- GOOD: Authentication and authorization -->
+<!-- GOOD: Request logging and performance tracking -->
+<!-- GOOD: URL redirects (especially 301 for SEO) -->
+<!-- GOOD: Adding security headers (CSP, CORS) -->
+
+<!-- SKIP: Static sites (middleware needs SSR) -->
+<!-- SKIP: Per-page logic (just put it in the page) -->
+<!-- SKIP: Heavy computation (middleware runs on every request) -->`}>
+    <div class="space-y-3">
+      <div class="flex items-start gap-2">
+        <span class="text-green-600 font-bold text-sm mt-0.5">Use when:</span>
+        <p class="text-sm text-neutral-600">You need logic that runs across multiple routes — auth, logging, headers, redirects. Requires <code>output: 'server'</code> or <code>output: 'hybrid'</code>.</p>
+      </div>
+      <div class="flex items-start gap-2">
+        <span class="text-red-600 font-bold text-sm mt-0.5">Skip when:</span>
+        <p class="text-sm text-neutral-600">Building a fully static site, or when logic only applies to a single page.</p>
+      </div>
+    </div>
+  </Demo>
+
+</ComponentLayout>

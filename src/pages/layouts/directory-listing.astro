@@ -1,0 +1,183 @@
+---
+import ComponentLayout from '../../layouts/ComponentLayout.astro';
+import Demo from '../../components/Demo.astro';
+
+const codeStructure = `<!-- Directory Listing Structure -->
+<body>
+  <nav>Logo | Search | Login</nav>
+
+  <header class="page-header">
+    <h1>Category Name</h1>
+    <p>X results found</p>
+  </header>
+
+  <div class="filters">
+    <input type="search" placeholder="Search..." />
+    <select>Sort by</select>
+    <div class="filter-tags">Tag Tag Tag</div>
+  </div>
+
+  <div class="grid grid-cols-3">
+    Card Card Card
+    Card Card Card
+    Card Card Card
+  </div>
+
+  <nav class="pagination">
+    Previous | 1 2 3 ... 10 | Next
+  </nav>
+</body>`;
+
+const codeImplementation = `---
+// src/pages/stores/index.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const db = Astro.locals.runtime.env.DB;
+const query = Astro.url.searchParams.get('q') || '';
+const page = Number(Astro.url.searchParams.get('page') || '1');
+const perPage = 12;
+
+const { results: stores } = await db
+  .prepare('SELECT * FROM stores WHERE name LIKE ? LIMIT ? OFFSET ?')
+  .bind('%' + query + '%', perPage, (page - 1) * perPage)
+  .all();
+
+const { count } = await db
+  .prepare('SELECT COUNT(*) as count FROM stores WHERE name LIKE ?')
+  .bind('%' + query + '%')
+  .first();
+
+const totalPages = Math.ceil(count / perPage);
+---
+
+<BaseLayout title="Stores">
+  <!-- Page Header -->
+  <div class="bg-primary-50 px-6 py-8">
+    <div class="max-w-6xl mx-auto">
+      <h1 class="text-2xl font-bold text-neutral-900">Record Stores</h1>
+      <p class="text-neutral-500">{count} stores found</p>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 py-8">
+    <!-- Search + Filters -->
+    <form method="get" class="flex gap-3 mb-8">
+      <input
+        type="search" name="q" value={query}
+        placeholder="Search stores..."
+        class="flex-1 px-4 py-2 border border-neutral-300 rounded-lg"
+      />
+      <button class="px-4 py-2 bg-primary-600 text-white rounded-lg">
+        Search
+      </button>
+    </form>
+
+    <!-- Card Grid -->
+    <div class="grid md:grid-cols-3 gap-6 mb-8">
+      {stores.map((store) => (
+        <a href={"/stores/" + store.slug}
+           class="rounded-xl border border-neutral-200 overflow-hidden hover:shadow-md transition-shadow">
+          <img src={store.image} alt={store.name} class="w-full h-48 object-cover" />
+          <div class="p-4">
+            <h2 class="font-semibold">{store.name}</h2>
+            <p class="text-sm text-neutral-500">{store.city}, {store.state}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Pagination -->
+    <nav class="flex justify-center gap-2">
+      {page > 1 && (
+        <a href={"?q=" + query + "&page=" + (page - 1)}
+           class="px-3 py-1 rounded border border-neutral-300">Prev</a>
+      )}
+      {Array.from({ length: totalPages }, (_, i) => (
+        <a href={"?q=" + query + "&page=" + (i + 1)}
+           class:list={[
+             'px-3 py-1 rounded',
+             i + 1 === page ? 'bg-primary-600 text-white' : 'border border-neutral-300',
+           ]}>
+          {i + 1}
+        </a>
+      ))}
+      {page < totalPages && (
+        <a href={"?q=" + query + "&page=" + (page + 1)}
+           class="px-3 py-1 rounded border border-neutral-300">Next</a>
+      )}
+    </nav>
+  </div>
+</BaseLayout>`;
+---
+
+<ComponentLayout title="Directory Listing" description="The standard layout for directory/listing pages. Search and filters at the top, card grid in the center, pagination at the bottom.">
+
+  <Demo title="Layout Preview" code={codeStructure}>
+    <!-- Visual mockup -->
+    <div class="space-y-2 text-xs font-medium">
+      <!-- Nav -->
+      <div class="flex items-center justify-between px-4 py-2 rounded-md bg-neutral-800 text-white">
+        <span>Logo</span>
+        <div class="px-3 py-1 rounded bg-neutral-700 text-neutral-300 flex-1 mx-6 text-center">Search...</div>
+        <span class="text-neutral-400">Login</span>
+      </div>
+      <!-- Page header -->
+      <div class="px-4 py-3 rounded-md bg-primary-50">
+        <div class="font-semibold text-primary-900">Record Stores in South Carolina</div>
+        <div class="text-primary-600 text-[10px]">24 stores found</div>
+      </div>
+      <!-- Filters -->
+      <div class="flex items-center gap-2 px-4 py-2 rounded-md bg-neutral-50 border border-neutral-200">
+        <div class="px-2 py-1 rounded border border-neutral-300 bg-white text-neutral-400 flex-1">Search stores...</div>
+        <div class="px-2 py-1 rounded border border-neutral-300 bg-white text-neutral-500">Sort by</div>
+        <div class="flex gap-1">
+          <span class="px-2 py-0.5 rounded-full bg-primary-100 text-primary-700">Vinyl</span>
+          <span class="px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-500">CDs</span>
+          <span class="px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-500">Tapes</span>
+        </div>
+      </div>
+      <!-- Card grid -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="rounded-md border border-neutral-200 overflow-hidden bg-white">
+          <div class="h-12 bg-gradient-to-br from-neutral-100 to-neutral-200"></div>
+          <div class="p-2"><div class="text-neutral-700 font-medium">Store 1</div><div class="text-[10px] text-neutral-400">Charleston, SC</div></div>
+        </div>
+        <div class="rounded-md border border-neutral-200 overflow-hidden bg-white">
+          <div class="h-12 bg-gradient-to-br from-neutral-100 to-neutral-200"></div>
+          <div class="p-2"><div class="text-neutral-700 font-medium">Store 2</div><div class="text-[10px] text-neutral-400">Columbia, SC</div></div>
+        </div>
+        <div class="rounded-md border border-neutral-200 overflow-hidden bg-white">
+          <div class="h-12 bg-gradient-to-br from-neutral-100 to-neutral-200"></div>
+          <div class="p-2"><div class="text-neutral-700 font-medium">Store 3</div><div class="text-[10px] text-neutral-400">Greenville, SC</div></div>
+        </div>
+        <div class="rounded-md border border-neutral-200 overflow-hidden bg-white">
+          <div class="h-12 bg-gradient-to-br from-neutral-100 to-neutral-200"></div>
+          <div class="p-2"><div class="text-neutral-700 font-medium">Store 4</div><div class="text-[10px] text-neutral-400">Myrtle Beach, SC</div></div>
+        </div>
+        <div class="rounded-md border border-neutral-200 overflow-hidden bg-white">
+          <div class="h-12 bg-gradient-to-br from-neutral-100 to-neutral-200"></div>
+          <div class="p-2"><div class="text-neutral-700 font-medium">Store 5</div><div class="text-[10px] text-neutral-400">Rock Hill, SC</div></div>
+        </div>
+        <div class="rounded-md border border-neutral-200 overflow-hidden bg-white">
+          <div class="h-12 bg-gradient-to-br from-neutral-100 to-neutral-200"></div>
+          <div class="p-2"><div class="text-neutral-700 font-medium">Store 6</div><div class="text-[10px] text-neutral-400">Spartanburg, SC</div></div>
+        </div>
+      </div>
+      <!-- Pagination -->
+      <div class="flex items-center justify-center gap-1 px-4 py-2 rounded-md bg-neutral-50">
+        <span class="px-2 py-0.5 rounded text-neutral-400">Prev</span>
+        <span class="px-2 py-0.5 rounded bg-primary-600 text-white">1</span>
+        <span class="px-2 py-0.5 rounded text-neutral-600">2</span>
+        <span class="px-2 py-0.5 rounded text-neutral-600">3</span>
+        <span class="text-neutral-400">...</span>
+        <span class="px-2 py-0.5 rounded text-neutral-600">10</span>
+        <span class="px-2 py-0.5 rounded text-primary-600">Next</span>
+      </div>
+    </div>
+  </Demo>
+
+  <Demo title="Astro Implementation" code={codeImplementation}>
+    <p class="text-sm text-neutral-600">Server-rendered listing page with D1 database queries. Search filters via query params. Pagination calculates offset from page number. The card grid is responsive with <code>md:grid-cols-3</code>.</p>
+  </Demo>
+
+</ComponentLayout>

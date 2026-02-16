@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Demo from '../components/Demo.astro';
+---
+
+<BaseLayout title="Typography">
+  <div class="max-w-4xl mx-auto px-8 py-12">
+    <div class="mb-10">
+      <h1 class="text-3xl font-bold text-neutral-900 mb-2">Typography</h1>
+      <p class="text-lg text-neutral-500">Type scale, font weights, and text patterns used across all sites.</p>
+    </div>
+
+    <div class="space-y-10">
+
+      <Demo title="Heading Scale" code={`<h1 class="text-3xl font-bold tracking-tight text-neutral-900">Heading 1 (text-3xl)</h1>
+<h2 class="text-2xl font-semibold tracking-tight text-neutral-900">Heading 2 (text-2xl)</h2>
+<h3 class="text-xl font-semibold text-neutral-900">Heading 3 (text-xl)</h3>
+<h4 class="text-lg font-medium text-neutral-900">Heading 4 (text-lg)</h4>`}>
+        <div class="space-y-4">
+          <div>
+            <h1 class="text-3xl font-bold tracking-tight text-neutral-900">Heading 1 (text-3xl)</h1>
+            <span class="text-xs text-neutral-400 font-mono">font-bold tracking-tight</span>
+          </div>
+          <div>
+            <h2 class="text-2xl font-semibold tracking-tight text-neutral-900">Heading 2 (text-2xl)</h2>
+            <span class="text-xs text-neutral-400 font-mono">font-semibold tracking-tight</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold text-neutral-900">Heading 3 (text-xl)</h3>
+            <span class="text-xs text-neutral-400 font-mono">font-semibold</span>
+          </div>
+          <div>
+            <h4 class="text-lg font-medium text-neutral-900">Heading 4 (text-lg)</h4>
+            <span class="text-xs text-neutral-400 font-mono">font-medium</span>
+          </div>
+        </div>
+      </Demo>
+
+      <Demo title="Hero Typography" code={`<!-- Large hero heading -->
+<h1 class="text-4xl sm:text-5xl font-bold text-neutral-900">
+  Build Beautiful Websites
+</h1>
+
+<!-- Subtitle -->
+<p class="text-lg text-neutral-600 max-w-xl">
+  Everything you need to ship fast. A modern stack, proven patterns, and zero bloat.
+</p>`}>
+        <div class="space-y-4">
+          <h1 class="text-4xl sm:text-5xl font-bold text-neutral-900">Build Beautiful Websites</h1>
+          <p class="text-lg text-neutral-600 max-w-xl">Everything you need to ship fast. A modern stack, proven patterns, and zero bloat.</p>
+        </div>
+      </Demo>
+
+      <Demo title="Body Text" code={`<!-- Default body -->
+<p class="text-base text-neutral-700">
+  This is the default body text size. It uses text-base (16px) and neutral-700 for comfortable reading on white backgrounds.
+</p>
+
+<!-- Small body -->
+<p class="text-sm text-neutral-600">
+  Small body text at text-sm (14px). Used for secondary content, descriptions, and supporting text.
+</p>
+
+<!-- Extra small -->
+<p class="text-xs text-neutral-500">
+  Extra small text at text-xs (12px). Timestamps, labels, and metadata.
+</p>`}>
+        <div class="space-y-4">
+          <div>
+            <p class="text-base text-neutral-700">This is the default body text size. It uses text-base (16px) and neutral-700 for comfortable reading on white backgrounds.</p>
+            <span class="text-xs text-neutral-400 font-mono mt-1 block">text-base text-neutral-700</span>
+          </div>
+          <div>
+            <p class="text-sm text-neutral-600">Small body text at text-sm (14px). Used for secondary content, descriptions, and supporting text.</p>
+            <span class="text-xs text-neutral-400 font-mono mt-1 block">text-sm text-neutral-600</span>
+          </div>
+          <div>
+            <p class="text-xs text-neutral-500">Extra small text at text-xs (12px). Timestamps, labels, and metadata.</p>
+            <span class="text-xs text-neutral-400 font-mono mt-1 block">text-xs text-neutral-500</span>
+          </div>
+        </div>
+      </Demo>
+
+      <Demo title="Font Weights" code={`<span class="font-normal">Normal (400)</span>
+<span class="font-medium">Medium (500)</span>
+<span class="font-semibold">Semibold (600)</span>
+<span class="font-bold">Bold (700)</span>`}>
+        <div class="space-y-2 text-neutral-900">
+          <div class="flex items-baseline gap-4">
+            <span class="font-normal text-lg">Normal (400)</span>
+            <span class="text-xs text-neutral-400 font-mono">font-normal</span>
+          </div>
+          <div class="flex items-baseline gap-4">
+            <span class="font-medium text-lg">Medium (500)</span>
+            <span class="text-xs text-neutral-400 font-mono">font-medium</span>
+          </div>
+          <div class="flex items-baseline gap-4">
+            <span class="font-semibold text-lg">Semibold (600)</span>
+            <span class="text-xs text-neutral-400 font-mono">font-semibold</span>
+          </div>
+          <div class="flex items-baseline gap-4">
+            <span class="font-bold text-lg">Bold (700)</span>
+            <span class="text-xs text-neutral-400 font-mono">font-bold</span>
+          </div>
+        </div>
+      </Demo>
+
+      <Demo title="Text Colors" code={`<p class="text-neutral-900">Primary text — headings, important content</p>
+<p class="text-neutral-700">Body text — paragraphs, readable content</p>
+<p class="text-neutral-600">Secondary text — descriptions, card content</p>
+<p class="text-neutral-500">Tertiary text — labels, placeholders</p>
+<p class="text-neutral-400">Disabled / muted text</p>
+<p class="text-primary-600">Accent text — links, highlights</p>`}>
+        <div class="space-y-2">
+          <p class="text-neutral-900">Primary text -- headings, important content <span class="text-xs text-neutral-400 font-mono ml-2">text-neutral-900</span></p>
+          <p class="text-neutral-700">Body text -- paragraphs, readable content <span class="text-xs text-neutral-400 font-mono ml-2">text-neutral-700</span></p>
+          <p class="text-neutral-600">Secondary text -- descriptions, card content <span class="text-xs text-neutral-400 font-mono ml-2">text-neutral-600</span></p>
+          <p class="text-neutral-500">Tertiary text -- labels, placeholders <span class="text-xs text-neutral-400 font-mono ml-2">text-neutral-500</span></p>
+          <p class="text-neutral-400">Disabled / muted text <span class="text-xs text-neutral-400 font-mono ml-2">text-neutral-400</span></p>
+          <p class="text-primary-600">Accent text -- links, highlights <span class="text-xs text-neutral-400 font-mono ml-2">text-primary-600</span></p>
+        </div>
+      </Demo>
+
+      <Demo title="Section Labels" code={`<!-- Uppercase label -->
+<div class="text-xs font-medium text-primary-600 uppercase tracking-wider">
+  Category
+</div>
+
+<!-- Section label -->
+<div class="text-sm font-medium text-neutral-500 uppercase tracking-wider">
+  Section Title
+</div>`}>
+        <div class="space-y-4">
+          <div>
+            <div class="text-xs font-medium text-primary-600 uppercase tracking-wider">Category Label</div>
+            <span class="text-xs text-neutral-400 font-mono mt-1 block">text-xs font-medium uppercase tracking-wider text-primary-600</span>
+          </div>
+          <div>
+            <div class="text-sm font-medium text-neutral-500 uppercase tracking-wider">Section Title</div>
+            <span class="text-xs text-neutral-400 font-mono mt-1 block">text-sm font-medium uppercase tracking-wider text-neutral-500</span>
+          </div>
+        </div>
+      </Demo>
+
+    </div>
+  </div>
+</BaseLayout>
